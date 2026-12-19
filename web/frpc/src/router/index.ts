@@ -9,6 +9,7 @@ import VisitorDetail from '../views/VisitorDetail.vue'
 import VisitorEdit from '../views/VisitorEdit.vue'
 import VisitorList from '../views/VisitorList.vue'
 import { useProxyStore } from '../stores/proxy'
+import { t } from '@shared/i18n'
 
 const router = createRouter({
   history: createWebHashHistory(),

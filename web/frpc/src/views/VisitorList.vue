@@ -89,6 +89,7 @@ import FilterDropdown from '@shared/components/FilterDropdown.vue'
 import PopoverMenu from '@shared/components/PopoverMenu.vue'
 import PopoverMenuItem from '@shared/components/PopoverMenuItem.vue'
 import ConfirmDialog from '@shared/components/ConfirmDialog.vue'
+import { t } from '@shared/i18n'
 import { useVisitorStore } from '../stores/visitor'
 import { useResponsive } from '../composables/useResponsive'
 import type { VisitorDefinition } from '../types'
@@ -168,11 +169,17 @@ const doDelete = async () => {
     deleteDialog.visible = false
     fetchData()
   } catch (err: any) {
+<<<<<<< Updated upstream
     ElMessage.error(
       t('Delete failed: {error}', {
         error: err.message || t('Unknown error'),
       }),
     )
+=======
+    ElMessage.error(t('Delete failed: {error}', {
+      error: err.message || t('Unknown error'),
+    }))
+>>>>>>> Stashed changes
   } finally {
     deleteDialog.loading = false
   }

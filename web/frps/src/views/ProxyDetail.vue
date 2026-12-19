@@ -6,9 +6,15 @@
         <el-icon><ArrowLeft /></el-icon>
       </a>
       <template v-if="fromClient">
+<<<<<<< Updated upstream
         <router-link to="/clients" class="breadcrumb-item">{{
           t('Clients')
         }}</router-link>
+=======
+        <router-link to="/clients" class="breadcrumb-item">
+          {{ t('Clients') }}
+        </router-link>
+>>>>>>> Stashed changes
         <span class="breadcrumb-separator">/</span>
         <router-link :to="`/clients/${fromClient}`" class="breadcrumb-item">{{
           fromClient
@@ -16,9 +22,15 @@
         <span class="breadcrumb-separator">/</span>
       </template>
       <template v-else>
+<<<<<<< Updated upstream
         <router-link to="/proxies" class="breadcrumb-item">{{
           t('Proxies')
         }}</router-link>
+=======
+        <router-link to="/proxies" class="breadcrumb-item">
+          {{ t('Proxies') }}
+        </router-link>
+>>>>>>> Stashed changes
         <span class="breadcrumb-separator">/</span>
         <router-link
           v-if="proxy?.clientID"
@@ -48,7 +60,11 @@
                 <h1 class="proxy-name">{{ proxy.name }}</h1>
                 <span class="type-tag">{{ proxy.type.toUpperCase() }}</span>
                 <span class="status-badge" :class="proxy.status">
+<<<<<<< Updated upstream
                   {{ statusLabel }}
+=======
+                  {{ proxy.status === 'online' ? t('Online') : t('Offline') }}
+>>>>>>> Stashed changes
                 </span>
               </div>
               <div class="header-meta">
@@ -131,9 +147,13 @@
                 <el-icon><Link /></el-icon>
               </div>
               <div class="config-item-content">
+<<<<<<< Updated upstream
                 <span class="config-item-label">{{
                   t('Custom Domains')
                 }}</span>
+=======
+                <span class="config-item-label">{{ t('Custom Domains') }}</span>
+>>>>>>> Stashed changes
                 <span class="config-item-value">{{ proxy.customDomains }}</span>
               </div>
             </div>

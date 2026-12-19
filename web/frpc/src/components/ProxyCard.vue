@@ -57,6 +57,7 @@ import { t } from '@shared/i18n'
 import ActionButton from '@shared/components/ActionButton.vue'
 import PopoverMenu from '@shared/components/PopoverMenu.vue'
 import PopoverMenuItem from '@shared/components/PopoverMenuItem.vue'
+import { t } from '@shared/i18n'
 import type { ProxyStatus } from '../types'
 
 interface Props {
@@ -84,19 +85,38 @@ const displaySource = computed(() => {
 })
 
 const localDisplay = computed(() => {
+<<<<<<< Updated upstream
   if (props.proxy.plugin) {
     return t('plugin: {name}', { name: props.proxy.plugin })
   }
+=======
+  if (props.proxy.plugin) return t('plugin: {name}', { name: props.proxy.plugin })
+>>>>>>> Stashed changes
   return props.proxy.local_addr || ''
 })
 
 const statusLabel = computed(() => {
+<<<<<<< Updated upstream
   const status = props.proxy.status
   if (status === 'running') return t('Running')
   if (status === 'error') return t('Error')
   if (status === 'disabled') return t('Disabled')
   if (status === 'waiting') return t('Waiting')
   return status
+=======
+  switch (props.proxy.status) {
+    case 'running':
+      return t('Running')
+    case 'error':
+      return t('Error')
+    case 'disabled':
+      return t('Disabled')
+    case 'waiting':
+      return t('Waiting')
+    default:
+      return props.proxy.status
+  }
+>>>>>>> Stashed changes
 })
 
 const statusClass = computed(() => {

@@ -44,7 +44,11 @@
         </div>
 
         <div class="status-badge" :class="proxy.status">
+<<<<<<< Updated upstream
           {{ statusLabel }}
+=======
+          {{ proxy.status === 'online' ? t('Online') : t('Offline') }}
+>>>>>>> Stashed changes
         </div>
       </div>
     </div>

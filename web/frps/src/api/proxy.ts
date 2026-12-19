@@ -1,6 +1,7 @@
 import { buildQueryString, http } from './http'
 import { t } from '@shared/i18n'
 import { formatUnixSeconds } from '../utils/format'
+import { t } from '@shared/i18n'
 import type { V2Page } from './http'
 import type {
   GetProxyResponse,

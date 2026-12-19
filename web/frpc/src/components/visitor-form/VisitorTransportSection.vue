@@ -14,6 +14,7 @@ import { t } from '@shared/i18n'
 import type { VisitorFormData } from '../../types'
 import ConfigSection from '../ConfigSection.vue'
 import ConfigField from '../ConfigField.vue'
+import { t } from '@shared/i18n'
 
 const props = withDefaults(defineProps<{
   modelValue: VisitorFormData

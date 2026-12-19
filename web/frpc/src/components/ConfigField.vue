@@ -64,8 +64,13 @@
     <KeyValueEditor
       v-else-if="type === 'kv'"
       :model-value="modelValue"
+<<<<<<< Updated upstream
       :key-placeholder="keyPlaceholder || t('Key')"
       :value-placeholder="valuePlaceholder || t('Value')"
+=======
+      :key-placeholder="keyPlaceholderText"
+      :value-placeholder="valuePlaceholderText"
+>>>>>>> Stashed changes
       @update:model-value="$emit('update:modelValue', $event)"
     />
     <!-- tags (string array) -->
@@ -92,8 +97,13 @@
     <KeyValueEditor
       v-else-if="type === 'kv'"
       :model-value="modelValue || []"
+<<<<<<< Updated upstream
       :key-placeholder="keyPlaceholder || t('Key')"
       :value-placeholder="valuePlaceholder || t('Value')"
+=======
+      :key-placeholder="keyPlaceholderText"
+      :value-placeholder="valuePlaceholderText"
+>>>>>>> Stashed changes
       readonly
     />
     <!-- tags readonly -->
@@ -154,6 +164,9 @@ const props = withDefaults(
 const emit = defineEmits<{
   'update:modelValue': [value: any]
 }>()
+
+const keyPlaceholderText = computed(() => props.keyPlaceholder || t('Key'))
+const valuePlaceholderText = computed(() => props.valuePlaceholder || t('Value'))
 
 const numberDraft = ref(
   props.modelValue != null ? String(props.modelValue) : '',

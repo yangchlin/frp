@@ -45,6 +45,7 @@ import { t } from '@shared/i18n'
 import ActionButton from '@shared/components/ActionButton.vue'
 import ConfirmDialog from '@shared/components/ConfirmDialog.vue'
 import VisitorFormLayout from '../components/visitor-form/VisitorFormLayout.vue'
+import { t } from '@shared/i18n'
 import { useResponsive } from '../composables/useResponsive'
 import type { FormInstance, FormRules } from 'element-plus'
 import {
@@ -88,9 +89,13 @@ const formRules = computed<FormRules>(() => ({
           return
         }
         if (value > 65535) {
+<<<<<<< Updated upstream
           callback(
             new Error(t('Bind port must be less than or equal to 65535')),
           )
+=======
+          callback(new Error(t('Bind port must be less than or equal to 65535')))
+>>>>>>> Stashed changes
           return
         }
         if (form.value.type === 'sudp') {
@@ -209,11 +214,17 @@ const handleSave = async () => {
     formSaved.value = true
     router.push('/visitors')
   } catch (err: any) {
+<<<<<<< Updated upstream
     ElMessage.error(
       t('Operation failed: {error}', {
         error: err.message || t('Unknown error'),
       }),
     )
+=======
+    ElMessage.error(t('Operation failed: {error}', {
+      error: err.message || t('Unknown error'),
+    }))
+>>>>>>> Stashed changes
   } finally {
     saving.value = false
   }

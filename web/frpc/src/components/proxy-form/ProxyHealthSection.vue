@@ -2,7 +2,11 @@
   <ConfigSection :title="t('Health Check')" collapsible :readonly="readonly" :has-value="!!form.healthCheckType">
     <div class="field-row two-col">
       <ConfigField :label="t('Type')" type="select" v-model="form.healthCheckType"
+<<<<<<< Updated upstream
         :options="[{ label: t('Disabled'), value: '' }, { label: 'TCP', value: 'tcp' }, { label: 'HTTP', value: 'http' }]" :readonly="readonly" />
+=======
+        :options="healthCheckTypeOptions" :readonly="readonly" />
+>>>>>>> Stashed changes
       <div></div>
     </div>
     <template v-if="form.healthCheckType">
@@ -25,6 +29,7 @@ import { t } from '@shared/i18n'
 import type { ProxyFormData } from '../../types'
 import ConfigSection from '../ConfigSection.vue'
 import ConfigField from '../ConfigField.vue'
+import { t } from '@shared/i18n'
 
 const props = withDefaults(defineProps<{
   modelValue: ProxyFormData
@@ -32,6 +37,12 @@ const props = withDefaults(defineProps<{
 }>(), { readonly: false })
 
 const emit = defineEmits<{ 'update:modelValue': [value: ProxyFormData] }>()
+
+const healthCheckTypeOptions = computed(() => [
+  { label: t('Disabled'), value: '' },
+  { label: 'TCP', value: 'tcp' },
+  { label: 'HTTP', value: 'http' },
+])
 
 const form = computed({
   get: () => props.modelValue,

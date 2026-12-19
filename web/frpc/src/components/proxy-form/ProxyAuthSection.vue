@@ -22,6 +22,7 @@ import { t } from '@shared/i18n'
 import type { ProxyFormData } from '../../types'
 import ConfigSection from '../ConfigSection.vue'
 import ConfigField from '../ConfigField.vue'
+import { t } from '@shared/i18n'
 
 const props = withDefaults(defineProps<{
   modelValue: ProxyFormData

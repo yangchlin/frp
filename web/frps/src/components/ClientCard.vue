@@ -24,7 +24,7 @@
       <div class="card-meta">
         <div class="meta-group">
           <span v-if="client.ip" class="meta-item">
-            <span class="meta-label">IP</span>
+            <span class="meta-label">{{ t('IP') }}</span>
             <span class="meta-value">{{ client.ip }}</span>
           </span>
         </div>

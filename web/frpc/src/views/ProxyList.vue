@@ -117,6 +117,7 @@ import StatusPills from '../components/StatusPills.vue'
 import FilterDropdown from '@shared/components/FilterDropdown.vue'
 import ProxyCard from '../components/ProxyCard.vue'
 import ConfirmDialog from '@shared/components/ConfirmDialog.vue'
+import { t } from '@shared/i18n'
 import { useProxyStore } from '../stores/proxy'
 import { useResponsive } from '../composables/useResponsive'
 import type { ProxyStatus } from '../types'
@@ -158,6 +159,10 @@ const displaySource = (proxy: ProxyStatus): string => {
   return proxy.source === 'store' ? 'store' : 'config'
 }
 
+const sourceLabel = (source: string): string => {
+  return source === 'store' ? t('Store') : t('Config')
+}
+
 // Filter options
 const sourceOptions = computed(() => {
   const sources = new Set<string>()
@@ -168,7 +173,11 @@ const sourceOptions = computed(() => {
   })
   return Array.from(sources)
     .sort()
+<<<<<<< Updated upstream
     .map((s) => ({ label: s === 'store' ? t('Store') : t('Config'), value: s }))
+=======
+    .map((s) => ({ label: sourceLabel(s), value: s }))
+>>>>>>> Stashed changes
 })
 
 const PROXY_TYPE_ORDER = ['tcp', 'udp', 'http', 'https', 'tcpmux', 'stcp', 'sudp', 'xtcp']
@@ -266,11 +275,17 @@ const handleToggleProxy = async (proxy: ProxyStatus, enabled: boolean) => {
     await proxyStore.toggleProxy(proxy.name, enabled)
     ElMessage.success(enabled ? t('Proxy enabled') : t('Proxy disabled'))
   } catch (err: any) {
+<<<<<<< Updated upstream
     ElMessage.error(
       t('Operation failed: {error}', {
         error: err.message || t('Unknown error'),
       }),
     )
+=======
+    ElMessage.error(t('Operation failed: {error}', {
+      error: err.message || t('Unknown error'),
+    }))
+>>>>>>> Stashed changes
   }
 }
 
@@ -291,11 +306,17 @@ const doDelete = async () => {
     deleteDialog.visible = false
     proxyStore.fetchStatus()
   } catch (err: any) {
+<<<<<<< Updated upstream
     ElMessage.error(
       t('Delete failed: {error}', {
         error: err.message || t('Unknown error'),
       }),
     )
+=======
+    ElMessage.error(t('Delete failed: {error}', {
+      error: err.message || t('Unknown error'),
+    }))
+>>>>>>> Stashed changes
   } finally {
     deleteDialog.loading = false
   }

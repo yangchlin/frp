@@ -11,13 +11,21 @@
       <div v-for="(entry, index) in modelValue" :key="index" class="kv-row">
         <el-input
           :model-value="entry.key"
+<<<<<<< Updated upstream
           :placeholder="keyPlaceholder || t('Key')"
+=======
+          :placeholder="keyPlaceholderText"
+>>>>>>> Stashed changes
           class="kv-input"
           @update:model-value="updateEntry(index, 'key', $event)"
         />
         <el-input
           :model-value="entry.value"
+<<<<<<< Updated upstream
           :placeholder="valuePlaceholder || t('Value')"
+=======
+          :placeholder="valuePlaceholderText"
+>>>>>>> Stashed changes
           class="kv-input"
           @update:model-value="updateEntry(index, 'value', $event)"
         />
@@ -50,6 +58,10 @@
 </template>
 
 <script setup lang="ts">
+<<<<<<< Updated upstream
+=======
+import { computed } from 'vue'
+>>>>>>> Stashed changes
 import { t } from '@shared/i18n'
 
 interface KVEntry {
@@ -73,6 +85,9 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{
   'update:modelValue': [value: KVEntry[]]
 }>()
+
+const keyPlaceholderText = computed(() => props.keyPlaceholder || t('Key'))
+const valuePlaceholderText = computed(() => props.valuePlaceholder || t('Value'))
 
 const updateEntry = (index: number, field: 'key' | 'value', val: string) => {
   const updated = [...props.modelValue]

@@ -75,6 +75,7 @@ import ProxyFormLayout from '../components/proxy-form/ProxyFormLayout.vue'
 import { getProxyConfig, getStoreProxy } from '../api/frpc'
 import { useProxyStore } from '../stores/proxy'
 import { storeProxyToForm } from '../types'
+import { t } from '@shared/i18n'
 import type { ProxyStatus, ProxyDefinition, ProxyFormData } from '../types'
 
 const route = useRoute()

@@ -19,6 +19,10 @@ const zhCN: Record<string, string> = {
   Now: '当前',
   Port: '端口',
   'no limit': '无限制',
+<<<<<<< Updated upstream
+=======
+  IP: 'IP',
+>>>>>>> Stashed changes
 
   // Server overview
   'Connected clients': '已连接客户端',

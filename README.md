@@ -6,29 +6,29 @@
 
 [README](README.md) | [中文文档](README_zh.md)
 
-## Sponsors
+## 赞助商 <a id="sponsors"></a>
 
-frp is an open source project with its ongoing development made possible entirely by the support of our awesome sponsors. If you'd like to join them, please consider [sponsoring frp's development](https://github.com/sponsors/fatedier).
+frp 是一个开源项目，其持续开发完全得益于我们优秀赞助商的支持。如果你想加入他们，请考虑[赞助 frp 的开发](https://github.com/sponsors/fatedier)。
 
-<h3 align="center">Gold Sponsors</h3>
+<h3 align="center">金牌赞助商</h3>
 <!--gold sponsors start-->
 <p align="center">
   <a href="https://github.com/beclab/Olares" target="_blank">
     <img width="420px" src="https://raw.githubusercontent.com/fatedier/frp/dev/doc/pic/sponsor_olares.jpeg">
 	<br>
-	<b>The sovereign cloud that puts you in control</b>
+	<b>让你掌控一切的主权云</b>
 	<br>
-	<sub>An open source, self-hosted alternative to public clouds, built for data ownership and privacy</sub>
+	<sub>一个开源的、自托管的公有云替代方案，专为数据所有权和隐私而打造</sub>
   </a>
 </p>
 
 <div align="center">
 
-## Recall.ai - API for meeting recordings
+## Recall.ai - 会议录制 API <a id="recallai---api-for-meeting-recordings"></a>
 
-If you're looking for a meeting recording API, consider checking out [Recall.ai](https://www.recall.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=fatedier-frp),
+如果你正在寻找会议录制 API，不妨了解一下 [Recall.ai](https://www.recall.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=fatedier-frp)，
 
-an API that records Zoom, Google Meet, Microsoft Teams, in-person meetings, and more.
+一个可以录制 Zoom、Google Meet、Microsoft Teams、面对面会议等的 API。
 
 </div>
 
@@ -36,138 +36,138 @@ an API that records Zoom, Google Meet, Microsoft Teams, in-person meetings, and 
   <a href="https://jb.gg/frp" target="_blank">
     <img width="420px" src="https://raw.githubusercontent.com/fatedier/frp/dev/doc/pic/sponsor_jetbrains.jpg">
 	<br>
-	<b>The complete IDE crafted for professional Go developers</b>
+	<b>专为专业 Go 开发者打造的完整 IDE</b>
   </a>
 </p>
 
 <!--gold sponsors end-->
 
-## What is frp?
+## frp 是什么？ <a id="what-is-frp"></a>
 
-frp is a fast reverse proxy that allows you to expose a local server located behind a NAT or firewall to the Internet. It currently supports **TCP** and **UDP**, as well as **HTTP** and **HTTPS** protocols, enabling requests to be forwarded to internal services via domain name.
+frp 是一个快速的反向代理，可让你将位于 NAT 或防火墙之后的本地服务器暴露到互联网。它目前支持 **TCP** 和 **UDP**，以及 **HTTP** 和 **HTTPS** 协议，能够通过域名将请求转发到内部服务。
 
-frp also offers a P2P connect mode.
+frp 还提供 P2P 连接模式。
 
-## Table of Contents
+## 目录 <a id="table-of-contents"></a>
 
 <!-- vim-markdown-toc GFM -->
 
-* [Development Status](#development-status)
-    * [About V2](#about-v2)
-* [Architecture](#architecture)
-* [Example Usage](#example-usage)
-    * [Access your computer in a LAN network via SSH](#access-your-computer-in-a-lan-network-via-ssh)
-    * [Multiple SSH services sharing the same port](#multiple-ssh-services-sharing-the-same-port)
-    * [Accessing Internal Web Services with Custom Domains in LAN](#accessing-internal-web-services-with-custom-domains-in-lan)
-    * [Forward DNS query requests](#forward-dns-query-requests)
-    * [Forward Unix Domain Socket](#forward-unix-domain-socket)
-    * [Expose a simple HTTP file server](#expose-a-simple-http-file-server)
-    * [Enable HTTPS for a local HTTP(S) service](#enable-https-for-a-local-https-service)
-    * [Expose your service privately](#expose-your-service-privately)
-    * [P2P Mode](#p2p-mode)
-* [Features](#features)
-    * [Configuration Files](#configuration-files)
-    * [Using Environment Variables](#using-environment-variables)
-    * [Split Configures Into Different Files](#split-configures-into-different-files)
-    * [Server Dashboard](#server-dashboard)
-    * [Client Admin UI](#client-admin-ui)
-        * [Dynamic Proxy Management (Store)](#dynamic-proxy-management-store)
-    * [Monitor](#monitor)
+* [开发状态](#development-status)
+    * [关于 v2](#about-v2)
+* [架构](#architecture)
+* [示例用法](#example-usage)
+    * [通过 SSH 访问局域网中的计算机](#access-your-computer-in-a-lan-network-via-ssh)
+    * [多个 SSH 服务共用同一个端口](#multiple-ssh-services-sharing-the-same-port)
+    * [在局域网中通过自定义域名访问内部 Web 服务](#accessing-internal-web-services-with-custom-domains-in-lan)
+    * [转发 DNS 查询请求](#forward-dns-query-requests)
+    * [转发 Unix 域套接字](#forward-unix-domain-socket)
+    * [暴露一个简单的 HTTP 文件服务器](#expose-a-simple-http-file-server)
+    * [为本地 HTTP(S) 服务启用 HTTPS](#enable-https-for-a-local-https-service)
+    * [私密暴露你的服务](#expose-your-service-privately)
+    * [P2P 模式](#p2p-mode)
+* [功能特性](#features)
+    * [配置文件](#configuration-files)
+    * [使用环境变量](#using-environment-variables)
+    * [将配置拆分到多个文件](#split-configures-into-different-files)
+    * [服务端面板](#server-dashboard)
+    * [客户端管理界面](#client-admin-ui)
+        * [动态代理管理（Store）](#dynamic-proxy-management-store)
+    * [监控](#monitor)
         * [Prometheus](#prometheus)
-    * [Authenticating the Client](#authenticating-the-client)
-        * [Token Authentication](#token-authentication)
-        * [OIDC Authentication](#oidc-authentication)
-    * [Encryption and Compression](#encryption-and-compression)
+    * [客户端认证](#authenticating-the-client)
+        * [Token 认证](#token-authentication)
+        * [OIDC 认证](#oidc-authentication)
+    * [加密与压缩](#encryption-and-compression)
         * [TLS](#tls)
-    * [Hot-Reloading frpc configuration](#hot-reloading-frpc-configuration)
-    * [Get proxy status from client](#get-proxy-status-from-client)
-    * [Only allowing certain ports on the server](#only-allowing-certain-ports-on-the-server)
-    * [Port Reuse](#port-reuse)
-    * [Bandwidth Limit](#bandwidth-limit)
-        * [For Each Proxy](#for-each-proxy)
-    * [TCP Stream Multiplexing](#tcp-stream-multiplexing)
-    * [Support KCP Protocol](#support-kcp-protocol)
-    * [Support QUIC Protocol](#support-quic-protocol)
-    * [Connection Pooling](#connection-pooling)
-    * [Load balancing](#load-balancing)
-    * [Service Health Check](#service-health-check)
-    * [Rewriting the HTTP Host Header](#rewriting-the-http-host-header)
-    * [Setting other HTTP Headers](#setting-other-http-headers)
-    * [Get Real IP](#get-real-ip)
+    * [热重载 frpc 配置](#hot-reloading-frpc-configuration)
+    * [从客户端获取代理状态](#get-proxy-status-from-client)
+    * [仅在服务端允许特定端口](#only-allowing-certain-ports-on-the-server)
+    * [端口复用](#port-reuse)
+    * [带宽限制](#bandwidth-limit)
+        * [为每个代理单独设置](#for-each-proxy)
+    * [TCP 流多路复用](#tcp-stream-multiplexing)
+    * [支持 KCP 协议](#support-kcp-protocol)
+    * [支持 QUIC 协议](#support-quic-protocol)
+    * [连接池](#connection-pooling)
+    * [负载均衡](#load-balancing)
+    * [服务健康检查](#service-health-check)
+    * [重写 HTTP Host 请求头](#rewriting-the-http-host-header)
+    * [设置其他 HTTP 请求头](#setting-other-http-headers)
+    * [获取真实 IP](#get-real-ip)
         * [HTTP X-Forwarded-For](#http-x-forwarded-for)
         * [Proxy Protocol](#proxy-protocol)
-    * [Require HTTP Basic Auth (Password) for Web Services](#require-http-basic-auth-password-for-web-services)
-    * [Custom Subdomain Names](#custom-subdomain-names)
-    * [URL Routing](#url-routing)
-    * [TCP Port Multiplexing](#tcp-port-multiplexing)
-    * [Connecting to frps via PROXY](#connecting-to-frps-via-proxy)
-    * [Port range mapping](#port-range-mapping)
-    * [Client Plugins](#client-plugins)
-    * [Server Manage Plugins](#server-manage-plugins)
-    * [SSH Tunnel Gateway](#ssh-tunnel-gateway)
-    * [Virtual Network (VirtualNet)](#virtual-network-virtualnet)
-* [Feature Gates](#feature-gates)
-    * [Available Feature Gates](#available-feature-gates)
-    * [Enabling Feature Gates](#enabling-feature-gates)
-    * [Feature Lifecycle](#feature-lifecycle)
-* [Related Projects](#related-projects)
-* [Contributing](#contributing)
-* [Donation](#donation)
-    * [GitHub Sponsors](#github-sponsors)
+    * [为 Web 服务启用 HTTP Basic Auth（密码认证）](#require-http-basic-auth-password-for-web-services)
+    * [自定义子域名](#custom-subdomain-names)
+    * [URL 路由](#url-routing)
+    * [TCP 端口复用](#tcp-port-multiplexing)
+    * [通过代理连接 frps](#connecting-to-frps-via-proxy)
+    * [端口范围映射](#port-range-mapping)
+    * [客户端插件](#client-plugins)
+    * [服务端管理插件](#server-manage-plugins)
+    * [SSH 隧道网关](#ssh-tunnel-gateway)
+    * [虚拟网络（VirtualNet）](#virtual-network-virtualnet)
+* [特性开关](#feature-gates)
+    * [可用的特性开关](#available-feature-gates)
+    * [启用特性开关](#enabling-feature-gates)
+    * [特性生命周期](#feature-lifecycle)
+* [相关项目](#related-projects)
+* [贡献指南](#contributing)
+* [捐赠](#donation)
+    * [GitHub 赞助商](#github-sponsors)
     * [PayPal](#paypal)
 
 <!-- vim-markdown-toc -->
 
-## Development Status
+## 开发状态 <a id="development-status"></a>
 
-frp is currently under development. You can try the latest release version in the `master` branch, or use the `dev` branch to access the version currently in development.
+frp 目前仍在开发中。你可以尝试 `master` 分支中的最新发布版本，或者使用 `dev` 分支来获取当前正在开发的版本。
 
-We are currently working on version 2 and attempting to perform some code refactoring and improvements. However, please note that it will not be compatible with version 1.
+我们目前正在开发版本 2，并尝试进行一些代码重构和改进。但请注意，它将不兼容版本 1。
 
-We will transition from version 0 to version 1 at the appropriate time and will only accept bug fixes and improvements, rather than big feature requests.
+我们将在适当的时候从版本 0 过渡到版本 1，届时将只接受 bug 修复和改进，而不是大型功能请求。
 
-### About V2
+### 关于 v2 <a id="about-v2"></a>
 
-The complexity and difficulty of the v2 version are much higher than anticipated. I can only work on its development during fragmented time periods, and the constant interruptions disrupt productivity significantly. Given this situation, we will continue to optimize and iterate on the current version until we have more free time to proceed with the major version overhaul.
+v2 版本的复杂度和难度远超预期。我只能在碎片化的时间段内推进它的开发，而不断的打断会严重影响效率。鉴于这种情况，在拥有更多空闲时间进行大版本重构之前，我们将继续对当前版本进行优化和迭代。
 
-The concept behind v2 is based on my years of experience and reflection in the cloud-native domain, particularly in K8s and ServiceMesh. Its core is a modernized four-layer and seven-layer proxy, similar to envoy. This proxy itself is highly scalable, not only capable of implementing the functionality of intranet penetration but also applicable to various other domains. Building upon this highly scalable core, we aim to implement all the capabilities of frp v1 while also addressing the functionalities that were previously unachievable or difficult to implement in an elegant manner. Furthermore, we will maintain efficient development and iteration capabilities.
+v2 背后的理念源于我多年来在云原生领域的经验与思考，尤其是在 K8s 和 ServiceMesh 方面。其核心是一个现代化的四层和七层代理，类似于 envoy。这个代理本身具有高度的可扩展性，不仅能实现内网穿透的功能，还可应用于其他诸多领域。在这个高度可扩展的核心之上，我们希望在实现 frp v1 所有能力的同时，以优雅的方式解决之前无法实现或难以实现的功能。此外，我们还将保持高效的开发和迭代能力。
 
-In addition, I envision frp itself becoming a highly extensible system and platform, similar to how we can provide a range of extension capabilities based on K8s. In K8s, we can customize development according to enterprise needs, utilizing features such as CRD, controller mode, webhook, CSI, and CNI. In frp v1, we introduced the concept of server plugins, which implemented some basic extensibility. However, it relies on a simple HTTP protocol and requires users to start independent processes and manage them on their own. This approach is far from flexible and convenient, and real-world demands vary greatly. It is unrealistic to expect a non-profit open-source project maintained by a few individuals to meet everyone's needs.
+此外，我设想 frp 本身能够成为一个高度可扩展的系统和平台，就像我们基于 K8s 可以提供一系列扩展能力一样。在 K8s 中，我们可以根据企业需求进行定制开发，利用 CRD、controller 模式、webhook、CSI 和 CNI 等特性。在 frp v1 中，我们引入了服务端插件的概念，实现了一些基本的扩展性。然而，它依赖于简单的 HTTP 协议，并且需要用户自行启动独立进程并进行管理。这种方式远不够灵活便捷，而现实世界的需求千差万别。期望一个由少数人维护的非营利开源项目满足每个人的需求是不现实的。
 
-Finally, we acknowledge that the current design of modules such as configuration management, permission verification, certificate management, and API management is not modern enough. While we may carry out some optimizations in the v1 version, ensuring compatibility remains a challenging issue that requires a considerable amount of effort to address.
+最后，我们承认当前配置管理、权限校验、证书管理和 API 管理等模块的设计还不够现代化。虽然我们可能会在 v1 版本中进行一些优化，但确保兼容性仍然是一个具有挑战性的问题，需要付出相当多的努力来解决。
 
-We sincerely appreciate your support for frp.
+我们衷心感谢你对 frp 的支持。
 
-## Architecture
+## 架构 <a id="architecture"></a>
 
 <p align="center">
-  <img src="/doc/pic/architecture.jpg" alt="architecture" width="760">
+  <img src="/doc/pic/architecture.jpg" alt="架构" width="760">
 </p>
 
-## Example Usage
+## 示例用法 <a id="example-usage"></a>
 
-To begin, download the latest program for your operating system and architecture from the [Release](https://github.com/fatedier/frp/releases) page.
+首先，从 [Release](https://github.com/fatedier/frp/releases) 页面下载适用于你的操作系统和架构的最新程序。
 
-Next, place the `frps` binary and server configuration file on Server A, which has a public IP address.
+接下来，将 `frps` 二进制文件和服务端配置文件放在拥有公网 IP 地址的服务器 A 上。
 
-Finally, place the `frpc` binary and client configuration file on Server B, which is located on a LAN that cannot be directly accessed from the public internet.
+最后，将 `frpc` 二进制文件和客户端配置文件放在服务器 B 上，该服务器位于无法从公网直接访问的局域网中。
 
-Some antiviruses improperly mark frpc as malware and delete it. This is due to frp being a networking tool capable of creating reverse proxies. Antiviruses sometimes flag reverse proxies due to their ability to bypass firewall port restrictions. If you are using antivirus, then you may need to whitelist/exclude frpc in your antivirus settings to avoid accidental quarantine/deletion. See [issue 3637](https://github.com/fatedier/frp/issues/3637) for more details.
+一些杀毒软件会错误地将 frpc 标记为恶意软件并删除它。这是因为 frp 是一个能够创建反向代理的网络工具。杀毒软件有时会因其能够绕过防火墙端口限制而将反向代理标记为可疑。如果你正在使用杀毒软件，可能需要在杀毒软件设置中将 frpc 加入白名单/排除项，以避免其被误隔离/删除。详情请参阅 [issue 3637](https://github.com/fatedier/frp/issues/3637)。
 
-### Access your computer in a LAN network via SSH
+### 通过 SSH 访问局域网中的计算机 <a id="access-your-computer-in-a-lan-network-via-ssh"></a>
 
-1. Modify `frps.toml` on server A by setting the `bindPort` for frp clients to connect to:
+1. 修改服务器 A 上的 `frps.toml`，设置供 frp 客户端连接的 `bindPort`：
 
   ```toml
   # frps.toml
   bindPort = 7000
   ```
 
-2. Start `frps` on server A:
+2. 在服务器 A 上启动 `frps`：
 
   `./frps -c ./frps.toml`
 
-3. Modify `frpc.toml` on server B and set the `serverAddr` field to the public IP address of your frps server:
+3. 修改服务器 B 上的 `frpc.toml`，将 `serverAddr` 字段设置为你的 frps 服务端的公网 IP 地址：
 
   ```toml
   # frpc.toml
@@ -182,28 +182,28 @@ Some antiviruses improperly mark frpc as malware and delete it. This is due to f
   remotePort = 6000
   ```
 
-Note that the `localPort` (listened on the client) and `remotePort` (exposed on the server) are used for traffic going in and out of the frp system, while the `serverPort` is used for communication between frps and frpc.
+注意，`localPort`（在客户端上监听）和 `remotePort`（在服务端上暴露）用于进出 frp 系统的流量，而 `serverPort` 则用于 frps 与 frpc 之间的通信。
 
-4. Start `frpc` on server B:
+4. 在服务器 B 上启动 `frpc`：
 
   `./frpc -c ./frpc.toml`
 
-5. To access server B from another machine through server A via SSH (assuming the username is `test`), use the following command:
+5. 若要从另一台机器通过服务器 A 以 SSH 访问服务器 B（假设用户名为 `test`），请使用以下命令：
 
   `ssh -oPort=6000 test@x.x.x.x`
 
-### Multiple SSH services sharing the same port
+### 多个 SSH 服务共用同一个端口 <a id="multiple-ssh-services-sharing-the-same-port"></a>
 
-This example implements multiple SSH services exposed through the same port using a proxy of type tcpmux. Similarly, as long as the client supports the HTTP Connect proxy connection method, port reuse can be achieved in this way.
+本例使用类型为 tcpmux 的代理，实现通过同一端口暴露多个 SSH 服务。同样地，只要客户端支持 HTTP Connect 代理连接方式，就可以通过这种方式实现端口复用。
 
-1. Deploy frps on a machine with a public IP and modify the frps.toml file. Here is a simplified configuration:
+1. 在拥有公网 IP 的机器上部署 frps，并修改 frps.toml 文件。以下是一个简化的配置：
 
   ```toml
   bindPort = 7000
   tcpmuxHTTPConnectPort = 5002
   ```
 
-2. Deploy frpc on the internal machine A with the following configuration:
+2. 在内部机器 A 上部署 frpc，使用以下配置：
 
   ```toml
   serverAddr = "x.x.x.x"
@@ -218,7 +218,7 @@ This example implements multiple SSH services exposed through the same port usin
   localPort = 22
   ```
 
-3. Deploy another frpc on the internal machine B with the following configuration:
+3. 在内部机器 B 上部署另一个 frpc，使用以下配置：
 
   ```toml
   serverAddr = "x.x.x.x"
@@ -233,21 +233,21 @@ This example implements multiple SSH services exposed through the same port usin
   localPort = 22
   ```
 
-4. To access internal machine A using SSH ProxyCommand, assuming the username is "test":
+4. 若要使用 SSH ProxyCommand 访问内部机器 A（假设用户名为 “test”）：
 
   `ssh -o 'proxycommand socat - PROXY:x.x.x.x:%h:%p,proxyport=5002' test@machine-a.example.com`
 
-5. To access internal machine B, the only difference is the domain name, assuming the username is "test":
+5. 若要访问内部机器 B，唯一的区别是域名（假设用户名为 “test”）：
 
   `ssh -o 'proxycommand socat - PROXY:x.x.x.x:%h:%p,proxyport=5002' test@machine-b.example.com`
 
-### Accessing Internal Web Services with Custom Domains in LAN
+### 在局域网中通过自定义域名访问内部 Web 服务 <a id="accessing-internal-web-services-with-custom-domains-in-lan"></a>
 
-Sometimes we need to expose a local web service behind a NAT network to others for testing purposes with our own domain name.
+有时我们需要使用自己的域名，将位于 NAT 网络之后的本地 Web 服务暴露给他人以便测试。
 
-Unfortunately, we cannot resolve a domain name to a local IP. However, we can use frp to expose an HTTP(S) service.
+遗憾的是，我们无法将域名解析到本地 IP。不过，我们可以使用 frp 来暴露一个 HTTP(S) 服务。
 
-1. Modify `frps.toml` and set the HTTP port for vhost to 8080:
+1. 修改 `frps.toml`，将 vhost 的 HTTP 端口设置为 8080：
 
   ```toml
   # frps.toml
@@ -255,13 +255,13 @@ Unfortunately, we cannot resolve a domain name to a local IP. However, we can us
   vhostHTTPPort = 8080
   ```
 
-  If you want to configure an https proxy, you need to set up the `vhostHTTPSPort`.
+  如果你想配置 https 代理，则需要设置 `vhostHTTPSPort`。
 
-2. Start `frps`:
+2. 启动 `frps`：
 
   `./frps -c ./frps.toml`
 
-3. Modify `frpc.toml` and set `serverAddr` to the IP address of the remote frps server. Specify the `localPort` of your web service:
+3. 修改 `frpc.toml`，将 `serverAddr` 设置为远程 frps 服务端的 IP 地址。指定你的 Web 服务的 `localPort`：
 
   ```toml
   # frpc.toml
@@ -275,28 +275,28 @@ Unfortunately, we cannot resolve a domain name to a local IP. However, we can us
   customDomains = ["www.example.com"]
   ```
 
-4. Start `frpc`:
+4. 启动 `frpc`：
 
   `./frpc -c ./frpc.toml`
 
-5. Map the A record of `www.example.com` to either the public IP of the remote frps server or a CNAME record pointing to your original domain.
+5. 将 `www.example.com` 的 A 记录映射到远程 frps 服务端的公网 IP，或者映射到一个指向你原有域名的 CNAME 记录。
 
-6. Visit your local web service using url `http://www.example.com:8080`.
+6. 使用 URL `http://www.example.com:8080` 访问你的本地 Web 服务。
 
-### Forward DNS query requests
+### 转发 DNS 查询请求 <a id="forward-dns-query-requests"></a>
 
-1. Modify `frps.toml`:
+1. 修改 `frps.toml`：
 
   ```toml
   # frps.toml
   bindPort = 7000
   ```
 
-2. Start `frps`:
+2. 启动 `frps`：
 
   `./frps -c ./frps.toml`
 
-3. Modify `frpc.toml` and set `serverAddr` to the IP address of the remote frps server. Forward DNS query requests to the Google Public DNS server `8.8.8.8:53`:
+3. 修改 `frpc.toml`，将 `serverAddr` 设置为远程 frps 服务端的 IP 地址。将 DNS 查询请求转发到 Google Public DNS 服务器 `8.8.8.8:53`：
 
   ```toml
   # frpc.toml
@@ -311,21 +311,21 @@ Unfortunately, we cannot resolve a domain name to a local IP. However, we can us
   remotePort = 6000
   ```
 
-4. Start frpc:
+4. 启动 frpc：
 
   `./frpc -c ./frpc.toml`
 
-5. Test DNS resolution using the `dig` command:
+5. 使用 `dig` 命令测试 DNS 解析：
 
   `dig @x.x.x.x -p 6000 www.google.com`
 
-### Forward Unix Domain Socket
+### 转发 Unix 域套接字 <a id="forward-unix-domain-socket"></a>
 
-Expose a Unix domain socket (e.g. the Docker daemon socket) as TCP.
+将 Unix 域套接字（例如 Docker 守护进程套接字）暴露为 TCP。
 
-Configure `frps` as above.
+按上文所述配置 `frps`。
 
-1. Start `frpc` with the following configuration:
+1. 使用以下配置启动 `frpc`：
 
   ```toml
   # frpc.toml
@@ -341,17 +341,17 @@ Configure `frps` as above.
   unixPath = "/var/run/docker.sock"
   ```
 
-2. Test the configuration by getting the docker version using `curl`:
+2. 使用 `curl` 获取 docker 版本以测试该配置：
 
   `curl http://x.x.x.x:6000/version`
 
-### Expose a simple HTTP file server
+### 暴露一个简单的 HTTP 文件服务器 <a id="expose-a-simple-http-file-server"></a>
 
-Expose a simple HTTP file server to access files stored in the LAN from the public Internet.
+暴露一个简单的 HTTP 文件服务器，以便从公网访问存储在局域网中的文件。
 
-Configure `frps` as described above, then:
+按上文所述配置 `frps`，然后：
 
-1. Start `frpc` with the following configuration:
+1. 使用以下配置启动 `frpc`：
 
   ```toml
   # frpc.toml
@@ -370,13 +370,13 @@ Configure `frps` as described above, then:
   httpPassword = "abc"
   ```
 
-2. Visit `http://x.x.x.x:6000/static/` from your browser and specify correct username and password to view files in `/tmp/files` on the `frpc` machine.
+2. 在浏览器中访问 `http://x.x.x.x:6000/static/`，并输入正确的用户名和密码，以查看 `frpc` 所在机器上 `/tmp/files` 中的文件。
 
-### Enable HTTPS for a local HTTP(S) service
+### 为本地 HTTP(S) 服务启用 HTTPS <a id="enable-https-for-a-local-https-service"></a>
 
-You may substitute `https2https` for the plugin, and point the `localAddr` to a HTTPS endpoint.
+你可以将该插件替换为 `https2https`，并将 `localAddr` 指向一个 HTTPS 端点。
 
-1. Start `frpc` with the following configuration:
+1. 使用以下配置启动 `frpc`：
 
   ```toml
   # frpc.toml
@@ -397,15 +397,15 @@ You may substitute `https2https` for the plugin, and point the `localAddr` to a 
   requestHeaders.set.x-from-where = "frp"
   ```
 
-2. Visit `https://test.example.com`.
+2. 访问 `https://test.example.com`。
 
-### Expose your service privately
+### 私密暴露你的服务 <a id="expose-your-service-privately"></a>
 
-To mitigate risks associated with exposing certain services directly to the public network, STCP (Secret TCP) mode requires a preshared key to be used for access to the service from other clients.
+为了降低将某些服务直接暴露到公网所带来的风险，STCP（Secret TCP）模式要求使用预共享密钥，以便其他客户端访问该服务。
 
-Configure `frps` same as above.
+按上文所述配置 `frps`。
 
-1. Start `frpc` on machine B with the following config. This example is for exposing the SSH service (port 22), and note the `secretKey` field for the preshared key, and that the `remotePort` field is removed here:
+1. 在机器 B 上使用以下配置启动 `frpc`。本示例用于暴露 SSH 服务（端口 22），请注意用于预共享密钥的 `secretKey` 字段，以及此处已移除 `remotePort` 字段：
 
   ```toml
   # frpc.toml
@@ -420,7 +420,7 @@ Configure `frps` same as above.
   localPort = 22
   ```
 
-2. Start another `frpc` (typically on another machine C) with the following config to access the SSH service with a security key (`secretKey` field):
+2. 使用以下配置启动另一个 `frpc`（通常位于另一台机器 C 上），以使用安全密钥（`secretKey` 字段）访问 SSH 服务：
 
   ```toml
   # frpc.toml
@@ -436,23 +436,23 @@ Configure `frps` same as above.
   bindPort = 6000
   ```
 
-3. On machine C, connect to SSH on machine B, using this command:
+3. 在机器 C 上使用以下命令连接到机器 B 上的 SSH：
 
   `ssh -oPort=6000 127.0.0.1`
 
-### P2P Mode
+### P2P 模式 <a id="p2p-mode"></a>
 
-**xtcp** is designed to transmit large amounts of data directly between clients. A frps server is still needed, as P2P here only refers to the actual data transmission.
+**xtcp** 旨在客户端之间直接传输大量数据。仍然需要 frps 服务端，因为这里的 P2P 仅指实际的数据传输。
 
-Note that it may not work with all types of NAT devices. You might want to fallback to stcp if xtcp doesn't work.
+请注意，它可能无法适用于所有类型的 NAT 设备。如果 xtcp 无法正常工作，你可能需要回退到 stcp。
 
-1. Start `frpc` on machine B, and expose the SSH port. Note that the `remotePort` field is removed:
+1. 在机器 B 上启动 `frpc`，并暴露 SSH 端口。请注意已移除 `remotePort` 字段：
 
   ```toml
   # frpc.toml
   serverAddr = "x.x.x.x"
   serverPort = 7000
-  # set up a new stun server if the default one is not available.
+  # 如果默认的 stun 服务器不可用，请设置一个新的 stun 服务器。
   # natHoleStunServer = "xxx"
 
   [[proxies]]
@@ -463,13 +463,13 @@ Note that it may not work with all types of NAT devices. You might want to fallb
   localPort = 22
   ```
 
-2. Start another `frpc` (typically on another machine C) with the configuration to connect to SSH using P2P mode:
+2. 使用以下配置启动另一个 `frpc`（通常位于另一台机器 C 上），以 P2P 模式连接 SSH：
 
   ```toml
   # frpc.toml
   serverAddr = "x.x.x.x"
   serverPort = 7000
-  # set up a new stun server if the default one is not available.
+  # 如果默认的 stun 服务器不可用，请设置一个新的 stun 服务器。
   # natHoleStunServer = "xxx"
 
   [[visitors]]
@@ -479,33 +479,33 @@ Note that it may not work with all types of NAT devices. You might want to fallb
   secretKey = "abcdefg"
   bindAddr = "127.0.0.1"
   bindPort = 6000
-  # when automatic tunnel persistence is required, set it to true
+  # 当需要自动保持隧道持久时，将其设置为 true
   keepTunnelOpen = false
   ```
 
-3. On machine C, connect to SSH on machine B, using this command:
+3. 在机器 C 上使用以下命令连接到机器 B 上的 SSH：
 
   `ssh -oPort=6000 127.0.0.1`
 
-## Features
+## 功能特性 <a id="features"></a>
 
-### Configuration Files
+### 配置文件 <a id="configuration-files"></a>
 
-Since v0.52.0, we support TOML, YAML, and JSON for configuration. Please note that INI is deprecated and will be removed in future releases. New features will only be available in TOML, YAML, or JSON. Users wanting these new features should switch their configuration format accordingly.
+自 v0.52.0 起，我们支持使用 TOML、YAML 和 JSON 进行配置。请注意，INI 已弃用，并将在后续版本中移除。新功能将仅在 TOML、YAML 或 JSON 中提供。希望使用这些新功能的用户应相应地切换配置格式。
 
-Read the full example configuration files to find out even more features not described here.
+阅读完整的示例配置文件，以了解此处未介绍的更多功能。
 
-Examples use TOML format, but you can still use YAML or JSON.
+示例使用 TOML 格式，但你仍然可以使用 YAML 或 JSON。
 
-These configuration files is for reference only. Please do not use this configuration directly to run the program as it may have various issues.
+这些配置文件仅供参考。请不要直接使用这些配置运行程序，因为它可能存在各种问题。
 
-[Full configuration file for frps (Server)](./conf/frps_full_example.toml)
+[frps 完整配置文件（服务端）](./conf/frps_full_example.toml)
 
-[Full configuration file for frpc (Client)](./conf/frpc_full_example.toml)
+[frpc 完整配置文件（客户端）](./conf/frpc_full_example.toml)
 
-### Using Environment Variables
+### 使用环境变量 <a id="using-environment-variables"></a>
 
-Environment variables can be referenced in the configuration file, using Go's standard format:
+可以在配置文件中引用环境变量，使用 Go 的标准格式：
 
 ```toml
 # frpc.toml
@@ -520,7 +520,7 @@ localPort = 22
 remotePort = {{ .Envs.FRP_SSH_REMOTE_PORT }}
 ```
 
-With the config above, variables can be passed into `frpc` program like this:
+使用上述配置，可以像这样将变量传递给 `frpc` 程序：
 
 ```
 export FRP_SERVER_ADDR=x.x.x.x
@@ -528,11 +528,11 @@ export FRP_SSH_REMOTE_PORT=6000
 ./frpc -c ./frpc.toml
 ```
 
-`frpc` will render configuration file template using OS environment variables. Remember to prefix your reference with `.Envs`.
+`frpc` 将使用操作系统环境变量渲染配置文件模板。请记得在引用前加上 `.Envs` 前缀。
 
-### Split Configures Into Different Files
+### 将配置拆分到多个文件 <a id="split-configures-into-different-files"></a>
 
-You can split multiple proxy configs into different files and include them in the main file.
+你可以将多个代理配置拆分到不同的文件中，并在主文件中引入它们。
 
 ```toml
 # frpc.toml
@@ -552,43 +552,43 @@ localPort = 22
 remotePort = 6000
 ```
 
-### Server Dashboard
+### 服务端面板 <a id="server-dashboard"></a>
 
-Check frp's status and proxies' statistics information by Dashboard.
+通过面板查看 frp 的状态和代理的统计信息。
 
-Configure a port for dashboard to enable this feature:
+为面板配置一个端口即可启用此功能：
 
 ```toml
-# The default value is 127.0.0.1. Change it to 0.0.0.0 when you want to access it from a public network.
+# 默认值为 127.0.0.1。当你希望从公网访问时，请将其改为 0.0.0.0。
 webServer.addr = "0.0.0.0"
 webServer.port = 7500
-# dashboard's username and password are both optional
+# 面板的用户名和密码均为可选
 webServer.user = "admin"
 webServer.password = "admin"
 ```
 
-Then visit `http://[serverAddr]:7500` to see the dashboard, with username and password both being `admin`.
+然后访问 `http://[serverAddr]:7500` 查看面板，用户名和密码均为 `admin`。
 
-Additionally, you can use HTTPS port by using your domains wildcard or normal SSL certificate:
+此外，你可以使用域名的通配符或普通 SSL 证书来使用 HTTPS 端口：
 
 ```toml
 webServer.port = 7500
-# dashboard's username and password are both optional
+# 面板的用户名和密码均为可选
 webServer.user = "admin"
 webServer.password = "admin"
 webServer.tls.certFile = "server.crt"
 webServer.tls.keyFile = "server.key"
 ```
 
-Then visit `https://[serverAddr]:7500` to see the dashboard in secure HTTPS connection, with username and password both being `admin`.
+然后访问 `https://[serverAddr]:7500`，通过安全的 HTTPS 连接查看面板，用户名和密码均为 `admin`。
 
-![dashboard](/doc/pic/dashboard.png)
+![面板](/doc/pic/dashboard.png)
 
-### Client Admin UI
+### 客户端管理界面 <a id="client-admin-ui"></a>
 
-The Client Admin UI helps you check and manage frpc's configuration and proxies.
+客户端管理界面可帮助你检查和管理 frpc 的配置与代理。
 
-Configure an address for admin UI to enable this feature:
+为管理界面配置一个地址即可启用此功能：
 
 ```toml
 webServer.addr = "127.0.0.1"
@@ -597,72 +597,72 @@ webServer.user = "admin"
 webServer.password = "admin"
 ```
 
-Then visit `http://127.0.0.1:7400` to see admin UI, with username and password both being `admin`.
+然后访问 `http://127.0.0.1:7400` 查看管理界面，用户名和密码均为 `admin`。
 
-#### Dynamic Proxy Management (Store)
+#### 动态代理管理（Store） <a id="dynamic-proxy-management-store"></a>
 
-You can dynamically create, update, and delete proxies and visitors at runtime through the Web UI or API, without restarting frpc.
+你可以在运行时通过 Web UI 或 API 动态创建、更新和删除代理和访问者，而无需重启 frpc。
 
-To enable this feature, configure `store.path` to specify a file for persisting the configurations:
+要启用此功能，请配置 `store.path` 来指定用于持久化配置的文件：
 
 ```toml
 [store]
 path = "./db.json"
 ```
 
-Proxies and visitors managed through the Store are saved to disk and automatically restored on frpc restart. They work alongside proxies defined in the configuration file — Store entries take precedence when names conflict.
+通过 Store 管理的代理和访问者会保存到磁盘，并在 frpc 重启时自动恢复。它们与配置文件中定义的代理协同工作——名称冲突时，Store 条目优先。
 
-### Monitor
+### 监控 <a id="monitor"></a>
 
-When web server is enabled, frps will save monitor data in cache for 7 days. It will be cleared after process restart.
+启用 Web 服务器后，frps 会将监控数据缓存 7 天。进程重启后缓存将被清除。
 
-Both frps and frpc support a separate `metricsServer` listener for health checks and optional profiling, without enabling the dashboard or admin API. It is disabled by default (`metricsServer.port = 0`) and binds to `127.0.0.1` unless configured otherwise.
+frps 和 frpc 都支持单独的 `metricsServer` 监听器，用于健康检查和可选的性能分析，而无需启用面板或管理 API。它默认处于禁用状态（`metricsServer.port = 0`），除非另有配置，否则绑定到 `127.0.0.1`。
 
-`/healthz` returns an empty HTTP 200 response without authentication. It checks that the HTTP server is responding; it does not indicate whether frpc is connected to frps or whether proxies are ready.
+`/healthz` 在不进行认证的情况下返回空的 HTTP 200 响应。它检查 HTTP 服务器是否有响应；它不表示 frpc 是否已连接到 frps，也不表示代理是否已就绪。
 
 #### Prometheus
 
-Configure a dedicated listener in `frps.toml`:
+在 `frps.toml` 中配置一个专用监听器：
 
 ```toml
 metricsServer.addr = "127.0.0.1"
 metricsServer.port = 7501
 metricsServer.user = "monitor"
 metricsServer.password = "change-me"
-# Optional TLS, independent of webServer:
+# 可选的 TLS，独立于 webServer：
 # metricsServer.tls.certFile = "metrics.crt"
 # metricsServer.tls.keyFile = "metrics.key"
-# Profiling is disabled unless explicitly enabled:
+# 除非显式启用，否则性能分析处于禁用状态：
 # metricsServer.pprofEnable = true
 ```
 
-Scrape `http://127.0.0.1:7501/metrics` using these Basic Auth credentials. This automatically enables frps business metrics, even when `webServer` is disabled and `enablePrometheus` is unset. Credentials and TLS are independent of `webServer`; when credentials are configured, both `/metrics` and profiling endpoints require authentication. `/healthz` remains anonymous.
+使用这些 Basic Auth 凭据抓取 `http://127.0.0.1:7501/metrics`。这会自动启用 frps 业务指标，即使 `webServer` 已禁用且 `enablePrometheus` 未设置也是如此。凭据和 TLS 独立于 `webServer`；配置凭据后，`/metrics` 和性能分析端点都要求认证。`/healthz` 仍然允许匿名访问。
 
-Set `metricsServer.pprofEnable = true` to expose `/debug/pprof/` and profiling endpoints on this listener. `/debug/pprof/cmdline` is excluded. frpc serves `/metrics` on this listener too, with Go runtime metrics only: no proxy, traffic or client data, and the same set of metrics on every platform.
+设置 `metricsServer.pprofEnable = true` 可在此监听器上暴露 `/debug/pprof/` 和性能分析端点。`/debug/pprof/cmdline` 被排除在外。frpc 也会在此监听器上提供 `/metrics`，但仅包含 Go 运行时指标：不包含代理、流量或客户端数据，且在所有平台上都是同一组指标。
 
-The `/healthz`, `/metrics`, and pprof endpoints on `webServer` are deprecated but remain available. `enablePrometheus = true` still enables the legacy frps `/metrics` endpoint on the dashboard listener. Migrate health probes, Prometheus scrapes, and profiling to `metricsServer`; the dashboard and admin APIs continue to use `webServer`.
+`webServer` 上的 `/healthz`、`/metrics` 和 pprof 端点已弃用，但仍然可用。`enablePrometheus = true` 仍会在面板监听器上启用旧版 frps `/metrics` 端点。请将健康检查探针、Prometheus 抓取和性能分析迁移到 `metricsServer`；面板和管理 API 继续使用 `webServer`。
 
-### Authenticating the Client
+### 客户端认证 <a id="authenticating-the-client"></a>
 
-There are 2 authentication methods to authenticate frpc with frps. 
+有 2 种认证方法可用于认证 frpc 与 frps。
 
-You can decide which one to use by configuring `auth.method` in `frpc.toml` and `frps.toml`, the default one is token.
+你可以通过配置 `frpc.toml` 和 `frps.toml` 中的 `auth.method` 来决定使用哪一种，默认为 token。
 
-Configuring `auth.additionalScopes = ["HeartBeats"]` will use the configured authentication method to add and validate authentication on every heartbeat between frpc and frps.
+配置 `auth.additionalScopes = ["HeartBeats"]` 将使用已配置的认证方法，在 frpc 与 frps 之间的每次心跳上添加并验证认证。
 
-Configuring `auth.additionalScopes = ["NewWorkConns"]` will do the same for every new work connection between frpc and frps.
+配置 `auth.additionalScopes = ["NewWorkConns"]` 将对 frpc 与 frps 之间的每个新工作连接执行同样的操作。
 
-#### Token Authentication
+#### Token 认证 <a id="token-authentication"></a>
 
-When specifying `auth.method = "token"` in `frpc.toml` and `frps.toml` - token based authentication will be used.
+当在 `frpc.toml` 和 `frps.toml` 中指定 `auth.method = "token"` 时，将使用基于 token 的认证。
 
-Make sure to specify the same `auth.token` in `frps.toml` and `frpc.toml` for frpc to pass frps validation
+确保在 `frps.toml` 和 `frpc.toml` 中指定相同的 `auth.token`，以便 frpc 通过 frps 的校验
 
-##### Token Source
+##### Token 来源 <a id="token-source"></a>
 
-frp supports reading authentication tokens from external sources using the `tokenSource` configuration. Currently, file-based token source is supported.
+frp 支持使用 `tokenSource` 配置从外部来源读取认证 token。目前支持基于文件的 token 来源。
 
-**File-based token source:**
+**基于文件的 token 来源：**
 
 ```toml
 # frpc.toml
@@ -671,15 +671,15 @@ auth.tokenSource.type = "file"
 auth.tokenSource.file.path = "/path/to/token/file"
 ```
 
-The token will be read from the specified file at startup. This is useful for scenarios where tokens are managed by external systems or need to be kept separate from configuration files for security reasons.
+token 将在启动时从指定的文件读取。这适用于 token 由外部系统管理，或出于安全原因需要与配置文件分开保存的场景。
 
-#### OIDC Authentication
+#### OIDC 认证 <a id="oidc-authentication"></a>
 
-When specifying `auth.method = "oidc"` in `frpc.toml` and `frps.toml` - OIDC based authentication will be used.
+当在 `frpc.toml` 和 `frps.toml` 中指定 `auth.method = "oidc"` 时，将使用基于 OIDC 的认证。
 
-OIDC stands for OpenID Connect, and the flow used is called [Client Credentials Grant](https://tools.ietf.org/html/rfc6749#section-4.4).
+OIDC 是 OpenID Connect 的缩写，所使用的流程称为[客户端凭据授权](https://tools.ietf.org/html/rfc6749#section-4.4)。
 
-To use this authentication type - configure `frpc.toml` and `frps.toml` as follows:
+要使用此认证类型，请按如下方式配置 `frpc.toml` 和 `frps.toml`：
 
 ```toml
 # frps.toml
@@ -691,15 +691,15 @@ auth.oidc.audience = "https://oidc-audience.com/.default"
 ```toml
 # frpc.toml
 auth.method = "oidc"
-auth.oidc.clientID = "98692467-37de-409a-9fac-bb2585826f18" # Replace with OIDC client ID
+auth.oidc.clientID = "98692467-37de-409a-9fac-bb2585826f18" # 替换为 OIDC 客户端 ID
 auth.oidc.clientSecret = "oidc_secret"
 auth.oidc.audience = "https://oidc-audience.com/.default"
 auth.oidc.tokenEndpointURL = "https://example-oidc-endpoint.com/oauth2/v2.0/token"
 ```
 
-### Encryption and Compression
+### 加密与压缩 <a id="encryption-and-compression"></a>
 
-The features are off by default. You can turn on encryption and/or compression:
+这些功能默认关闭。你可以开启加密和/或压缩：
 
 ```toml
 # frpc.toml
@@ -715,13 +715,13 @@ transport.useCompression = true
 
 #### TLS
 
-Since v0.50.0, the default value of `transport.tls.enable` and `transport.tls.disableCustomTLSFirstByte` has been changed to true, and tls is enabled by default.
+自 v0.50.0 起，`transport.tls.enable` 和 `transport.tls.disableCustomTLSFirstByte` 的默认值已更改为 true，默认启用 TLS。
 
-For port multiplexing, frp sends a first byte `0x17` to dial a TLS connection. This only takes effect when you set `transport.tls.disableCustomTLSFirstByte` to false.
+对于端口复用，frp 会发送首字节 `0x17` 来建立 TLS 连接。仅当你将 `transport.tls.disableCustomTLSFirstByte` 设置为 false 时，这才会生效。
 
-To **enforce** `frps` to only accept TLS connections - configure `transport.tls.force = true` in `frps.toml`. **This is optional.**
+要**强制** `frps` 仅接受 TLS 连接，请在 `frps.toml` 中配置 `transport.tls.force = true`。**这是可选的。**
 
-**`frpc` TLS settings:**
+**`frpc` 的 TLS 设置：**
 
 ```toml
 transport.tls.enable = true
@@ -730,11 +730,11 @@ transport.tls.keyFile = "certificate.key"
 transport.tls.trustedCaFile = "ca.crt"
 ```
 
-By default, when neither `transport.tls.trustedCaFile` nor `transport.tls.useSystemCa` is set, `frpc` does not verify the server certificate. Set `transport.tls.useSystemCa = true` to verify it using the host's system CAs. If `trustedCaFile` is also set, its CA certificates are added to the system CA pool; setting only `trustedCaFile` trusts only the CAs in that file. CA loading or certificate verification failures cause the connection to fail without falling back to another trust source or skipping verification.
+默认情况下，当 `transport.tls.trustedCaFile` 和 `transport.tls.useSystemCa` 均未设置时，`frpc` 不会验证服务端证书。设置 `transport.tls.useSystemCa = true` 可使用主机的系统 CA 进行验证。如果同时设置了 `trustedCaFile`，其 CA 证书会被添加到系统 CA 池中；仅设置 `trustedCaFile` 时，只信任该文件中的 CA。CA 加载或证书验证失败会导致连接失败，而不会回退到其他信任来源或跳过验证。
 
-`useSystemCa` is supported only in `frpc`'s `transport.tls`, and requires `transport.tls.enable = true` unless `transport.protocol = "wss"`. With `wss`, the outer TLS connection is always enabled and verification applies to the TLS endpoint, which may be a reverse proxy. Setting `useSystemCa = true` in `frps`'s `transport.tls` or either process's `webServer.tls` or `metricsServer.tls` is a configuration error.
+`useSystemCa` 仅在 `frpc` 的 `transport.tls` 中受支持，并且要求 `transport.tls.enable = true`，除非 `transport.protocol = "wss"`。使用 `wss` 时，外层 TLS 连接始终启用，验证应用于 TLS 端点，该端点可能是反向代理。在 `frps` 的 `transport.tls` 或任一进程的 `webServer.tls`、`metricsServer.tls` 中设置 `useSystemCa = true` 都属于配置错误。
 
-**`frps` TLS settings:**
+**`frps` 的 TLS 设置：**
 
 ```toml
 transport.tls.force = true
@@ -743,13 +743,13 @@ transport.tls.keyFile = "certificate.key"
 transport.tls.trustedCaFile = "ca.crt"
 ```
 
-You will need **a root CA cert** and **at least one SSL/TLS certificate**. It **can** be self-signed or regular (such as Let's Encrypt or another SSL/TLS certificate provider).
+你将需要**一个根 CA 证书**和**至少一个 SSL/TLS 证书**。它**可以**是自签名的，也可以是常规的（例如 Let's Encrypt 或其他 SSL/TLS 证书提供商颁发的）。
 
-If you using `frp` via IP address and not hostname, make sure to set the appropriate IP address in the Subject Alternative Name (SAN) area when generating SSL/TLS Certificates.
+如果你通过 IP 地址而不是主机名使用 `frp`，请确保在生成 SSL/TLS 证书时在主题备用名称（SAN）区域设置相应的 IP 地址。
 
-Given an example:
+示例：
 
-* Prepare openssl config file. It exists at `/etc/pki/tls/openssl.cnf` in Linux System and `/System/Library/OpenSSL/openssl.cnf` in MacOS, and you can copy it to current path, like `cp /etc/pki/tls/openssl.cnf ./my-openssl.cnf`. If not, you can build it by yourself, like:
+* 准备 openssl 配置文件。它在 Linux 系统中位于 `/etc/pki/tls/openssl.cnf`，在 MacOS 中位于 `/System/Library/OpenSSL/openssl.cnf`，你可以将其复制到当前路径，例如 `cp /etc/pki/tls/openssl.cnf ./my-openssl.cnf`。如果不存在，你可以自行构建，例如：
 ```
 cat > my-openssl.cnf << EOF
 [ ca ]
@@ -778,13 +778,13 @@ basicConstraints       = CA:true
 EOF
 ```
 
-* build ca certificates:
+* 构建 CA 证书：
 ```
 openssl genrsa -out ca.key 2048
 openssl req -x509 -new -nodes -key ca.key -subj "/CN=example.ca.com" -days 5000 -out ca.crt
 ```
 
-* build frps certificates:
+* 构建 frps 证书：
 ```
 openssl genrsa -out server.key 2048
 
@@ -800,7 +800,7 @@ openssl x509 -req -days 365 -sha256 \
 	-out server.crt
 ```
 
-* build frpc certificates：
+* 构建 frpc 证书：
 ```
 openssl genrsa -out client.key 2048
 openssl req -new -sha256 -key client.key \
@@ -815,9 +815,9 @@ openssl x509 -req -days 365 -sha256 \
 	-out client.crt
 ```
 
-### Hot-Reloading frpc configuration
+### 热重载 frpc 配置 <a id="hot-reloading-frpc-configuration"></a>
 
-The `webServer` fields are required for enabling HTTP API:
+启用 HTTP API 需要 `webServer` 字段：
 
 ```toml
 # frpc.toml
@@ -825,36 +825,25 @@ webServer.addr = "127.0.0.1"
 webServer.port = 7400
 ```
 
-Then run command `frpc reload -c ./frpc.toml` and wait for about 10 seconds to let `frpc` create or update or remove proxies.
+然后运行命令 `frpc reload -c ./frpc.toml`，等待约 10 秒，让 `frpc` 创建、更新或移除代理。
 
-For unchanged proxies using `https2http` or `https2https`, `frpc reload` also rereads
-certificate and key files so externally renewed certificates take effect on new
-TLS handshakes without interrupting existing connections. Unchanged file contents
-leave the certificate untouched. If either file cannot be read or the pair is
-invalid, the proxy keeps its previous certificate and reports the error in its
-status and logs; reload still succeeds. A successful retry clears the error.
-Generated self-signed certificates are unchanged, and Store API updates do not
-refresh certificates on unchanged proxies.
+对于使用 `https2http` 或 `https2https` 的未变更代理，`frpc reload` 还会重新读取证书和密钥文件，以便外部续期的证书在新的 TLS 握手中生效，而不会中断现有连接。文件内容未变时，证书保持不变。如果任一文件无法读取或证书对无效，代理会保留之前的证书，并在其状态和日志中报告错误；重载仍然成功。重试成功后该错误会被清除。生成的自签名证书保持不变，Store API 更新也不会为未变更的代理刷新证书。
 
-**Note that global client parameters won't be modified except 'start'.**
+**请注意，除 'start' 外，全局客户端参数不会被修改。**
 
-`start` is a global allowlist evaluated after all sources are merged (config file/include/store).
-If `start` is non-empty, any proxy or visitor not listed there will not be started, including
-entries created via Store API.
+`start` 是一个全局白名单，在所有来源（配置文件/包含文件/Store）合并后进行评估。如果 `start` 非空，任何未列在其中的代理或访问者都不会启动，包括通过 Store API 创建的条目。
 
-`start` is kept mainly for compatibility and is generally not recommended for new configurations.
-Prefer per-proxy/per-visitor `enabled`, and keep `start` empty unless you explicitly want this
-global allowlist behavior.
+`start` 主要是为了兼容性而保留，通常不建议在新配置中使用。请优先使用每个代理/访问者各自的 `enabled`，除非你明确需要这种全局白名单行为，否则请将 `start` 留空。
 
-You can run command `frpc verify -c ./frpc.toml` before reloading to check if there are config errors.
+你可以在重载前运行命令 `frpc verify -c ./frpc.toml`，检查是否存在配置错误。
 
-### Get proxy status from client
+### 从客户端获取代理状态 <a id="get-proxy-status-from-client"></a>
 
-Use `frpc status -c ./frpc.toml` to get status of all proxies. The `webServer` fields are required for enabling HTTP API.
+使用 `frpc status -c ./frpc.toml` 获取所有代理的状态。启用 HTTP API 需要 `webServer` 字段。
 
-### Only allowing certain ports on the server
+### 仅在服务端允许特定端口 <a id="only-allowing-certain-ports-on-the-server"></a>
 
-`allowPorts` in `frps.toml` is used to avoid abuse of ports:
+`frps.toml` 中的 `allowPorts` 用于避免端口滥用：
 
 ```toml
 # frps.toml
@@ -866,17 +855,17 @@ allowPorts = [
 ]
 ```
 
-### Port Reuse
+### 端口复用 <a id="port-reuse"></a>
 
-`vhostHTTPPort` and `vhostHTTPSPort` in frps can use same port with `bindPort`. frps will detect the connection's protocol and handle it correspondingly.
+frps 中的 `vhostHTTPPort` 和 `vhostHTTPSPort` 可以与 `bindPort` 使用相同的端口。frps 会检测连接使用的协议并相应地处理。
 
-What you need to pay attention to is that if you want to configure `vhostHTTPSPort` and `bindPort` to the same port, you need to first set `transport.tls.disableCustomTLSFirstByte` to false.
+需要注意的是，如果你希望将 `vhostHTTPSPort` 和 `bindPort` 配置为同一端口，需要先将 `transport.tls.disableCustomTLSFirstByte` 设置为 false。
 
-We would like to try to allow multiple proxies bind a same remote port with different protocols in the future.
+我们希望将来尝试允许使用不同协议的多个代理绑定同一个远程端口。
 
-### Bandwidth Limit
+### 带宽限制 <a id="bandwidth-limit"></a>
 
-#### For Each Proxy
+#### 为每个代理单独设置 <a id="for-each-proxy"></a>
 
 ```toml
 # frpc.toml
@@ -889,100 +878,100 @@ remotePort = 6000
 transport.bandwidthLimit = "1MB"
 ```
 
-Set `transport.bandwidthLimit` in each proxy's configure to enable this feature. Supported units are `MB` and `KB`.
+在每个代理的配置中设置 `transport.bandwidthLimit` 即可启用此功能。支持的单位为 `MB` 和 `KB`。
 
-Set `transport.bandwidthLimitMode` to `client` or `server` to limit bandwidth on the client or server side. Default is `client`.
+将 `transport.bandwidthLimitMode` 设置为 `client` 或 `server`，以在客户端或服务端限制带宽。默认为 `client`。
 
-### TCP Stream Multiplexing
+### TCP 流多路复用 <a id="tcp-stream-multiplexing"></a>
 
-frp supports tcp stream multiplexing since v0.10.0 like HTTP2 Multiplexing, in which case all logic connections to the same frpc are multiplexed into the same TCP connection.
+frp 自 v0.10.0 起支持 TCP 流多路复用，类似于 HTTP2 多路复用，此时所有到同一 frpc 的逻辑连接都会复用同一条 TCP 连接。
 
-You can disable this feature by modify `frps.toml` and `frpc.toml`:
+你可以通过修改 `frps.toml` 和 `frpc.toml` 来禁用此功能：
 
 ```toml
-# frps.toml and frpc.toml, must be same
+# frps.toml 和 frpc.toml，必须保持一致
 transport.tcpMux = false
 ```
 
-### Support KCP Protocol
+### 支持 KCP 协议 <a id="support-kcp-protocol"></a>
 
-KCP is a fast and reliable protocol that can achieve the transmission effect of a reduction of the average latency by 30% to 40% and reduction of the maximum delay by a factor of three, at the cost of 10% to 20% more bandwidth wasted than TCP.
+KCP 是一种快速且可靠的协议，可将平均延迟降低 30% 到 40%，并将最大延迟降低到原来的三分之一，代价是比 TCP 多浪费 10% 到 20% 的带宽。
 
-KCP mode uses UDP as the underlying transport. Using KCP in frp:
+KCP 模式使用 UDP 作为底层传输。在 frp 中使用 KCP：
 
-1. Enable KCP in frps:
+1. 在 frps 中启用 KCP：
 
   ```toml
   # frps.toml
   bindPort = 7000
-  # Specify a UDP port for KCP.
+  # 为 KCP 指定一个 UDP 端口。
   kcpBindPort = 7000
   ```
 
-  The `kcpBindPort` number can be the same number as `bindPort`, since `bindPort` field specifies a TCP port.
+  `kcpBindPort` 的端口号可以与 `bindPort` 相同，因为 `bindPort` 字段指定的是 TCP 端口。
 
-2. Configure `frpc.toml` to use KCP to connect to frps:
+2. 配置 `frpc.toml` 使用 KCP 连接 frps：
 
   ```toml
   # frpc.toml
   serverAddr = "x.x.x.x"
-  # Same as the 'kcpBindPort' in frps.toml
+  # 与 frps.toml 中的 'kcpBindPort' 相同
   serverPort = 7000
   transport.protocol = "kcp"
   ```
 
-### Support QUIC Protocol
+### 支持 QUIC 协议 <a id="support-quic-protocol"></a>
 
-QUIC is a new multiplexed transport built on top of UDP.
+QUIC 是一种构建在 UDP 之上的新型多路复用传输协议。
 
-Using QUIC in frp:
+在 frp 中使用 QUIC：
 
-1. Enable QUIC in frps:
+1. 在 frps 中启用 QUIC：
 
   ```toml
   # frps.toml
   bindPort = 7000
-  # Specify a UDP port for QUIC.
+  # 为 QUIC 指定一个 UDP 端口。
   quicBindPort = 7000
   ```
 
-  The `quicBindPort` number can be the same number as `bindPort`, since `bindPort` field specifies a TCP port.
+  `quicBindPort` 的端口号可以与 `bindPort` 相同，因为 `bindPort` 字段指定的是 TCP 端口。
 
-2. Configure `frpc.toml` to use QUIC to connect to frps:
+2. 配置 `frpc.toml` 使用 QUIC 连接 frps：
 
   ```toml
   # frpc.toml
   serverAddr = "x.x.x.x"
-  # Same as the 'quicBindPort' in frps.toml
+  # 与 frps.toml 中的 'quicBindPort' 相同
   serverPort = 7000
   transport.protocol = "quic"
   ```
 
-### Connection Pooling
+### 连接池 <a id="connection-pooling"></a>
 
-By default, frps creates a new frpc connection to the backend service upon a user request. With connection pooling, frps keeps a certain number of pre-established connections, reducing the time needed to establish a connection.
+默认情况下，frps 会在收到用户请求时为后端服务新建一条 frpc 连接。使用连接池后，frps 会保持一定数量的预先建立的连接，从而减少建立连接所需的时间。
 
-This feature is suitable for a large number of short connections.
+此功能适用于大量短连接场景。
 
-1. Configure the limit of pool count each proxy can use in `frps.toml`:
+1. 在 `frps.toml` 中配置每个代理可使用的连接池数量上限：
 
   ```toml
   # frps.toml
   transport.maxPoolCount = 5
   ```
 
-2. Enable and specify the number of connection pool:
+2. 启用连接池并指定连接池数量：
 
   ```toml
   # frpc.toml
   transport.poolCount = 1
   ```
 
-### Load balancing
+### 负载均衡 <a id="load-balancing"></a>
 
-Load balancing is supported by `group`.
+负载均衡由 `group` 提供支持。
 
-This feature is only available for types `tcp`, `http`, `tcpmux` now.
+目前此功能仅适用于 `tcp`、`http`、`tcpmux` 类型。
 
 ```toml
 # frpc.toml
@@ -1004,21 +993,21 @@ loadBalancer.group = "web"
 loadBalancer.groupKey = "123"
 ```
 
-`loadBalancer.groupKey` is used for authentication.
+`loadBalancer.groupKey` 用于身份认证。
 
-Connections to port 80 will be dispatched to proxies in the same group randomly.
+发往 80 端口的连接会被随机分发到同一组中的代理。
 
-For type `tcp`, `remotePort` in the same group should be the same.
+对于 `tcp` 类型，同一组中的 `remotePort` 应当相同。
 
-For type `http`, `customDomains`, `subdomain`, `locations` should be the same.
+对于 `http` 类型，同一组中的 `customDomains`、`subdomain`、`locations` 应当相同。
 
-### Service Health Check
+### 服务健康检查 <a id="service-health-check"></a>
 
-Health check feature can help you achieve high availability with load balancing.
+健康检查功能可以帮助你在使用负载均衡时实现高可用。
 
-Add `healthCheck.type = "tcp"` or `healthCheck.type = "http"` to enable health check.
+添加 `healthCheck.type = "tcp"` 或 `healthCheck.type = "http"` 即可启用健康检查。
 
-With health check type **tcp**, the service port will be pinged (TCPing):
+健康检查类型为 **tcp** 时，会对服务端口进行探测（TCPing）：
 
 ```toml
 # frpc.toml
@@ -1028,17 +1017,17 @@ name = "test1"
 type = "tcp"
 localPort = 22
 remotePort = 6000
-# Enable TCP health check
+# 启用 TCP 健康检查
 healthCheck.type = "tcp"
-# TCPing timeout seconds
+# TCPing 超时时间（秒）
 healthCheck.timeoutSeconds = 3
-# If health check failed 3 times in a row, the proxy will be removed from frps
+# 如果连续 3 次健康检查失败，该代理将被从 frps 中移除
 healthCheck.maxFailed = 3
-# A health check every 10 seconds
+# 每 10 秒进行一次健康检查
 healthCheck.intervalSeconds = 10
 ```
 
-With health check type **http**, an HTTP request will be sent to the service and an HTTP 2xx OK response is expected:
+健康检查类型为 **http** 时，会向服务发送一个 HTTP 请求，并期望返回 HTTP 2xx OK 响应：
 
 ```toml
 # frpc.toml
@@ -1049,21 +1038,21 @@ type = "http"
 localIP = "127.0.0.1"
 localPort = 80
 customDomains = ["test.example.com"]
-# Enable HTTP health check
+# 启用 HTTP 健康检查
 healthCheck.type = "http"
-# frpc will send a GET request to '/status'
-# and expect an HTTP 2xx OK response
+# frpc 将向 '/status' 发送 GET 请求
+# 并期望收到 HTTP 2xx OK 响应
 healthCheck.path = "/status"
 healthCheck.timeoutSeconds = 3
 healthCheck.maxFailed = 3
 healthCheck.intervalSeconds = 10
 ```
 
-### Rewriting the HTTP Host Header
+### 重写 HTTP Host 请求头 <a id="rewriting-the-http-host-header"></a>
 
-By default frp does not modify the tunneled HTTP requests at all as it's a byte-for-byte copy.
+默认情况下，frp 不会对隧道的 HTTP 请求做任何修改，因为它是逐字节原样传输的。
 
-However, speaking of web servers and HTTP requests, your web server might rely on the `Host` HTTP header to determine the website to be accessed. frp can rewrite the `Host` header when forwarding the HTTP requests, with the `hostHeaderRewrite` field:
+不过，对于 Web 服务器和 HTTP 请求而言，你的 Web 服务器可能会依赖 `Host` HTTP 请求头来确定要访问的网站。frp 可以使用 `hostHeaderRewrite` 字段在转发 HTTP 请求时重写 `Host` 请求头：
 
 ```toml
 # frpc.toml
@@ -1076,11 +1065,11 @@ customDomains = ["test.example.com"]
 hostHeaderRewrite = "dev.example.com"
 ```
 
-The HTTP request will have the `Host` header rewritten to `Host: dev.example.com` when it reaches the actual web server, although the request from the browser probably has `Host: test.example.com`.
+当 HTTP 请求到达实际 Web 服务器时，其 `Host` 请求头会被重写为 `Host: dev.example.com`，尽管来自浏览器的请求中可能是 `Host: test.example.com`。
 
-### Setting other HTTP Headers
+### 设置其他 HTTP 请求头 <a id="setting-other-http-headers"></a>
 
-Similar to `Host`, You can override other HTTP request and response headers with proxy type `http`.
+与 `Host` 类似，使用 `http` 代理类型时，你可以覆盖其他 HTTP 请求和响应头。
 
 ```toml
 # frpc.toml
@@ -1095,21 +1084,21 @@ requestHeaders.set.x-from-where = "frp"
 responseHeaders.set.foo = "bar"
 ```
 
-In this example, it will set header `x-from-where: frp` in the HTTP request and `foo: bar` in the HTTP response.
+在此示例中，会在 HTTP 请求中设置请求头 `x-from-where: frp`，并在 HTTP 响应中设置响应头 `foo: bar`。
 
-### Get Real IP
+### 获取真实 IP <a id="get-real-ip"></a>
 
 #### HTTP X-Forwarded-For
 
-This feature is for `http` proxies or proxies with the `https2http` and `https2https` plugins enabled.
+此功能适用于 `http` 代理，或启用了 `https2http` 和 `https2https` 插件的代理。
 
-You can get user's real IP from HTTP request headers `X-Forwarded-For`.
+你可以从 HTTP 请求头 `X-Forwarded-For` 中获取用户的真实 IP。
 
 #### Proxy Protocol
 
-frp supports Proxy Protocol to send user's real IP to local services.
+frp 支持 Proxy Protocol，用于将用户的真实 IP 发送给本地服务。
 
-Here is an example for https service:
+以下是 https 服务的示例：
 
 ```toml
 # frpc.toml
@@ -1120,19 +1109,19 @@ type = "https"
 localPort = 443
 customDomains = ["test.example.com"]
 
-# now v1 and v2 are supported
+# 目前支持 v1 和 v2
 transport.proxyProtocolVersion = "v2"
 ```
 
-You can enable Proxy Protocol support in nginx to expose user's real IP in HTTP header `X-Real-IP`, and then read `X-Real-IP` header in your web service for the real IP.
+你可以在 nginx 中启用 Proxy Protocol 支持，以通过 HTTP 请求头 `X-Real-IP` 暴露用户的真实 IP，然后在 Web 服务中读取 `X-Real-IP` 请求头来获取真实 IP。
 
-### Require HTTP Basic Auth (Password) for Web Services
+### 为 Web 服务启用 HTTP Basic Auth（密码认证） <a id="require-http-basic-auth-password-for-web-services"></a>
 
-Anyone who can guess your tunnel URL can access your local web server unless you protect it with a password.
+除非用密码保护，否则任何能猜到你的隧道 URL 的人都可以访问你的本地 Web 服务器。
 
-This enforces HTTP Basic Auth on all requests with the username and password specified in frpc's configure file.
+这会对所有请求强制启用 HTTP Basic Auth，使用 frpc 配置文件中指定的用户名和密码。
 
-It can only be enabled when proxy type is http.
+仅当代理类型为 http 时可启用。
 
 ```toml
 # frpc.toml
@@ -1146,18 +1135,18 @@ httpUser = "abc"
 httpPassword = "abc"
 ```
 
-Visit `http://test.example.com` in the browser and now you are prompted to enter the username and password.
+在浏览器中访问 `http://test.example.com`，现在会提示你输入用户名和密码。
 
-### Custom Subdomain Names
+### 自定义子域名 <a id="custom-subdomain-names"></a>
 
-It is convenient to use `subdomain` configure for http and https types when many people share one frps server.
+当多人共用一个 frps 服务器时，为 http 和 https 类型使用 `subdomain` 配置会很方便。
 
 ```toml
 # frps.toml
 subDomainHost = "frps.com"
 ```
 
-Resolve `*.frps.com` to the frps server's IP. This is usually called a Wildcard DNS record.
+将 `*.frps.com` 解析到 frps 服务器的 IP。这通常称为通配符 DNS 记录。
 
 ```toml
 # frpc.toml
@@ -1169,15 +1158,15 @@ localPort = 80
 subdomain = "test"
 ```
 
-Now you can visit your web service on `test.frps.com`.
+现在你可以在 `test.frps.com` 上访问你的 Web 服务。
 
-Note that if `subdomainHost` is not empty, `customDomains` should not be the subdomain of `subdomainHost`.
+注意，如果 `subdomainHost` 不为空，则 `customDomains` 不应是 `subdomainHost` 的子域名。
 
-### URL Routing
+### URL 路由 <a id="url-routing"></a>
 
-frp supports forwarding HTTP requests to different backend web services by url routing.
+frp 支持通过 URL 路由将 HTTP 请求转发到不同的后端 Web 服务。
 
-`locations` specifies the prefix of URL used for routing. frps first searches for the most specific prefix location given by literal strings regardless of the listed order.
+`locations` 指定用于路由的 URL 前缀。frps 会优先查找由字面量字符串给出的最具体的匹配前缀，与列出的顺序无关。
 
 ```toml
 # frpc.toml
@@ -1197,19 +1186,19 @@ customDomains = ["web.example.com"]
 locations = ["/news", "/about"]
 ```
 
-HTTP requests with URL prefix `/news` or `/about` will be forwarded to **web02** and other requests to **web01**.
+URL 前缀为 `/news` 或 `/about` 的 HTTP 请求将被转发到 **web02**，其他请求将被转发到 **web01**。
 
-### TCP Port Multiplexing
+### TCP 端口复用 <a id="tcp-port-multiplexing"></a>
 
-frp supports receiving TCP sockets directed to different proxies on a single port on frps, similar to `vhostHTTPPort` and `vhostHTTPSPort`.
+frp 支持在 frps 的单个端口上接收发往不同代理的 TCP socket，类似于 `vhostHTTPPort` 和 `vhostHTTPSPort`。
 
-The only supported TCP port multiplexing method available at the moment is `httpconnect` - HTTP CONNECT tunnel.
+目前唯一支持的 TCP 端口复用方式是 `httpconnect`——HTTP CONNECT 隧道。
 
-When setting `tcpmuxHTTPConnectPort` to anything other than 0 in frps, frps will listen on this port for HTTP CONNECT requests.
+在 frps 中将 `tcpmuxHTTPConnectPort` 设置为非 0 值时，frps 会监听该端口以处理 HTTP CONNECT 请求。
 
-The host of the HTTP CONNECT request will be used to match the proxy in frps. Proxy hosts can be configured in frpc by configuring `customDomains` and / or `subdomain` under `tcpmux` proxies, when `multiplexer = "httpconnect"`.
+HTTP CONNECT 请求中的 host 将用于在 frps 中匹配代理。当 `multiplexer = "httpconnect"` 时，可以在 frpc 中通过为 `tcpmux` 代理配置 `customDomains` 和/或 `subdomain` 来配置代理 host。
 
-For example:
+例如：
 
 ```toml
 # frps.toml
@@ -1237,18 +1226,18 @@ customDomains = ["test2"]
 localPort = 8080
 ```
 
-In the above configuration - frps can be contacted on port 1337 with a HTTP CONNECT header such as:
+在上述配置中，可以通过类似下面的 HTTP CONNECT 请求头联系 1337 端口上的 frps：
 
 ```
 CONNECT test1 HTTP/1.1\r\n\r\n
 ```
-and the connection will be routed to `proxy1`.
+该连接将被路由到 `proxy1`。
 
-### Connecting to frps via PROXY
+### 通过代理连接 frps <a id="connecting-to-frps-via-proxy"></a>
 
-frpc can connect to frps through proxy if you set OS environment variable `HTTP_PROXY`, or if `transport.proxyURL` is set in frpc.toml file.
+如果设置了操作系统环境变量 `HTTP_PROXY`，或者在 frpc.toml 文件中设置了 `transport.proxyURL`，frpc 就可以通过代理连接 frps。
 
-It only works when protocol is tcp.
+仅在协议为 tcp 时有效。
 
 ```toml
 # frpc.toml
@@ -1257,13 +1246,13 @@ serverPort = 7000
 transport.proxyURL = "http://user:pwd@192.168.1.128:8080"
 ```
 
-### Port range mapping
+### 端口范围映射 <a id="port-range-mapping"></a>
 
-*Added in v0.56.0*
+*v0.56.0 新增*
 
-We can use the range syntax of Go template combined with the built-in `parseNumberRangePair` function to achieve port range mapping.
+我们可以使用 Go 模板的范围语法配合内置的 `parseNumberRangePair` 函数来实现端口范围映射。
 
-The following example, when run, will create 8 proxies named `test-6000, test-6001 ... test-6007`, each mapping the remote port to the local port.
+下面的示例在运行时将创建 8 个名为 `test-6000, test-6001 ... test-6007` 的代理，每个代理都将远程端口映射到本地端口。
 
 ```
 {{- range $_, $v := parseNumberRangePair "6000-6006,6007" "6000-6006,6007" }}
@@ -1275,13 +1264,13 @@ remotePort = {{ $v.Second }}
 {{- end }}
 ```
 
-### Client Plugins
+### 客户端插件 <a id="client-plugins"></a>
 
-frpc only forwards requests to local TCP or UDP ports by default.
+默认情况下，frpc 只将请求转发到本地的 TCP 或 UDP 端口。
 
-Plugins are used for providing rich features. There are built-in plugins such as `unix_domain_socket`, `http_proxy`, `socks5`, `static_file`, `http2https`, `https2http`, `https2https` and you can see [example usage](#example-usage).
+插件用于提供丰富的功能。内置插件包括 `unix_domain_socket`、`http_proxy`、`socks5`、`static_file`、`http2https`、`https2http`、`https2https`，你可以查看[示例用法](#example-usage)。
 
-Using plugin **http_proxy**:
+使用 **http_proxy** 插件：
 
 ```toml
 # frpc.toml
@@ -1296,34 +1285,34 @@ httpUser = "abc"
 httpPassword = "abc"
 ```
 
-`httpUser` and `httpPassword` are configuration parameters used in `http_proxy` plugin.
+`httpUser` 和 `httpPassword` 是 `http_proxy` 插件使用的配置参数。
 
-### Server Manage Plugins
+### 服务端管理插件 <a id="server-manage-plugins"></a>
 
-Read the [document](/doc/server_plugin.md).
+阅读[文档](/doc/server_plugin.md)。
 
-Find more plugins in [gofrp/plugin](https://github.com/gofrp/plugin).
+在 [gofrp/plugin](https://github.com/gofrp/plugin) 中查找更多插件。
 
-### SSH Tunnel Gateway
+### SSH 隧道网关 <a id="ssh-tunnel-gateway"></a>
 
-*added in v0.53.0*
+*v0.53.0 新增*
 
-frp supports listening to an SSH port on the frps side and achieves TCP protocol proxying through the SSH -R protocol, without relying on frpc.
+frp 支持在 frps 端监听一个 SSH 端口，并通过 SSH -R 协议实现 TCP 协议代理，无需依赖 frpc。
 
 ```toml
 # frps.toml
 sshTunnelGateway.bindPort = 2200
 ```
 
-When running `./frps -c frps.toml`, a private key file named `.autogen_ssh_key` will be automatically created in the current working directory. This generated private key file will be used by the SSH server in frps.
+运行 `./frps -c frps.toml` 时，当前工作目录中会自动创建一个名为 `.autogen_ssh_key` 的私钥文件。该生成的私钥文件将由 frps 中的 SSH 服务器使用。
 
-Executing the command
+执行以下命令
 
 ```bash
 ssh -R :80:127.0.0.1:8080 v0@{frp address} -p 2200 tcp --proxy_name "test-tcp" --remote_port 9090
 ```
 
-sets up a proxy on frps that forwards the local 8080 service to the port 9090.
+会在 frps 上建立一个代理，将本地的 8080 服务转发到 9090 端口。
 
 ```bash
 frp (via SSH) (Ctrl+C to quit)
@@ -1334,73 +1323,73 @@ Type: tcp
 RemoteAddress: :9090
 ```
 
-This is equivalent to:
+这等价于：
 
 ```bash
 frpc tcp --proxy_name "test-tcp" --local_ip 127.0.0.1 --local_port 8080 --remote_port 9090
 ```
 
-Please refer to this [document](/doc/ssh_tunnel_gateway.md) for more information.
+更多信息请参考此[文档](/doc/ssh_tunnel_gateway.md)。
 
-### Virtual Network (VirtualNet)
+### 虚拟网络（VirtualNet） <a id="virtual-network-virtualnet"></a>
 
-*Alpha feature added in v0.62.0*
+*v0.62.0 新增的 Alpha 特性*
 
-The VirtualNet feature enables frp to create and manage virtual network connections between clients and visitors through a TUN interface. This allows for IP-level routing between machines, extending frp beyond simple port forwarding to support full network connectivity.
+VirtualNet 特性使 frp 能够通过 TUN 接口在客户端和访问者之间创建并管理虚拟网络连接。这允许在机器之间进行 IP 级路由，将 frp 从简单的端口转发扩展为支持完整的网络连接。
 
-For detailed information about configuration and usage, please refer to the [VirtualNet documentation](/doc/virtual_net.md).
+有关配置和使用的详细信息，请参考 [VirtualNet 文档](/doc/virtual_net.md)。
 
-## Feature Gates
+## 特性开关 <a id="feature-gates"></a>
 
-frp supports feature gates to enable or disable experimental features. This allows users to try out new features before they're considered stable.
+frp 支持通过特性开关来启用或禁用实验性特性。这允许用户在特性被认为稳定之前提前试用新特性。
 
-### Available Feature Gates
+### 可用的特性开关 <a id="available-feature-gates"></a>
 
-| Name | Stage | Default | Description |
+| 名称 | 阶段 | 默认值 | 描述 |
 |------|-------|---------|-------------|
-| VirtualNet | ALPHA | false | Virtual network capabilities for frp |
+| VirtualNet | ALPHA | false | frp 的虚拟网络能力 |
 
-### Enabling Feature Gates
+### 启用特性开关 <a id="enabling-feature-gates"></a>
 
-To enable an experimental feature, add the feature gate to your configuration:
+要启用实验性特性，请将特性开关添加到配置中：
 
 ```toml
 featureGates = { VirtualNet = true }
 ```
 
-### Feature Lifecycle
+### 特性生命周期 <a id="feature-lifecycle"></a>
 
-Features typically go through three stages:
-1. **ALPHA**: Disabled by default, may be unstable
-2. **BETA**: May be enabled by default, more stable but still evolving
-3. **GA (Generally Available)**: Enabled by default, ready for production use
+特性通常经历三个阶段：
+1. **ALPHA**：默认禁用，可能不稳定
+2. **BETA**：可能默认启用，更稳定但仍在演进中
+3. **GA（Generally Available）**：默认启用，可用于生产环境
 
-## Related Projects
+## 相关项目 <a id="related-projects"></a>
 
-* [gofrp/plugin](https://github.com/gofrp/plugin) - A repository for frp plugins that contains a variety of plugins implemented based on the frp extension mechanism, meeting the customization needs of different scenarios.
-* [gofrp/tiny-frpc](https://github.com/gofrp/tiny-frpc) - A lightweight version of the frp client (around 3.5MB at minimum) implemented using the ssh protocol, supporting some of the most commonly used features, suitable for devices with limited resources.
+* [gofrp/plugin](https://github.com/gofrp/plugin) - frp 插件仓库，包含基于 frp 扩展机制实现的多种插件，可满足不同场景的定制需求。
+* [gofrp/tiny-frpc](https://github.com/gofrp/tiny-frpc) - 使用 ssh 协议实现的轻量版 frp 客户端（最小仅约 3.5MB），支持一些最常用的特性，适用于资源受限的设备。
 
-## Contributing
+## 贡献指南 <a id="contributing"></a>
 
-Interested in getting involved? We would like to help you!
+有兴趣参与吗？我们很乐意帮助你！
 
-* Take a look at our [issues list](https://github.com/fatedier/frp/issues) and consider sending a Pull Request to **dev branch**.
-* If you want to add a new feature, please create an issue first to describe the new feature, as well as the implementation approach. Once a proposal is accepted, create an implementation of the new features and submit it as a pull request.
-* Sorry for my poor English. Improvements for this document are welcome, even some typo fixes.
-* If you have great ideas, send an email to fatedier@gmail.com.
+* 查看我们的[问题列表](https://github.com/fatedier/frp/issues)，并考虑向 **dev 分支** 发送 Pull Request。
+* 如果你想添加新特性，请先创建一个 issue 来描述新特性以及实现思路。提案被接受后，请实现该新特性并以 pull request 的形式提交。
+* 抱歉我的英语不好。欢迎改进本文档，哪怕只是修正一些拼写错误。
+* 如果你有好的想法，请发送邮件至 fatedier@gmail.com。
 
-**Note: We prefer you to give your advise in [issues](https://github.com/fatedier/frp/issues), so others with a same question can search it quickly and we don't need to answer them repeatedly.**
+**注意：我们更希望你通过 [issues](https://github.com/fatedier/frp/issues) 提出建议，这样其他有同样问题的人可以快速搜索到，我们也无需重复回答。**
 
-## Donation
+## 捐赠 <a id="donation"></a>
 
-If frp helps you a lot, you can support us by:
+如果 frp 对你帮助很大，你可以通过以下方式支持我们：
 
-### GitHub Sponsors
+### GitHub 赞助商 <a id="github-sponsors"></a>
 
-Support us by [Github Sponsors](https://github.com/sponsors/fatedier).
+通过 [Github Sponsors](https://github.com/sponsors/fatedier) 支持我们。
 
-You can have your company's logo placed on README file of this project.
+你可以将公司的 logo 放在本项目的 README 文件中。
 
 ### PayPal
 
-Donate money by [PayPal](https://www.paypal.me/fatedier) to my account **fatedier@gmail.com**.
+通过 [PayPal](https://www.paypal.me/fatedier) 向我的账户 **fatedier@gmail.com** 捐赠。

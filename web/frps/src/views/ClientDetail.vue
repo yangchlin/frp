@@ -5,9 +5,15 @@
       <a class="breadcrumb-link" @click="goBack">
         <el-icon><ArrowLeft /></el-icon>
       </a>
+<<<<<<< Updated upstream
       <router-link to="/clients" class="breadcrumb-item">{{
         t('Clients')
       }}</router-link>
+=======
+      <router-link to="/clients" class="breadcrumb-item">
+        {{ t('Clients') }}
+      </router-link>
+>>>>>>> Stashed changes
       <span class="breadcrumb-separator">/</span>
       <span class="breadcrumb-current">{{
         client?.displayName || route.params.key
@@ -112,9 +118,13 @@
             </div>
             <div v-else-if="proxySearch.trim()" class="empty-state">
               <p>
+<<<<<<< Updated upstream
                 {{
                   t('No proxies match "{query}"', { query: proxySearch })
                 }}
+=======
+                {{ t('No proxies match "{query}"', { query: proxySearch }) }}
+>>>>>>> Stashed changes
               </p>
             </div>
             <div v-else class="empty-state">
@@ -152,6 +162,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElPagination } from 'element-plus'
 import { ArrowLeft, Loading, Search } from '@element-plus/icons-vue'
 import { Client } from '../utils/client'
+import { t } from '@shared/i18n'
 import { getClientV2 } from '../api/client'
 import { getProxiesV2 } from '../api/proxy'
 import {

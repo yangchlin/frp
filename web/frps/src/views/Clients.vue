@@ -68,6 +68,7 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { ElMessage, ElPagination } from 'element-plus'
 import { Search } from '@element-plus/icons-vue'
 import { Client } from '../utils/client'
+import { t } from '@shared/i18n'
 import ClientCard from '../components/ClientCard.vue'
 import { getClientsV2 } from '../api/client'
 import { t } from '@shared/i18n'
@@ -129,7 +130,13 @@ const fetchData = async (silent = false) => {
     if (seq !== requestSeq) return
     ElMessage({
       showClose: true,
+<<<<<<< Updated upstream
       message: t('Failed to fetch clients: {error}', { error: error.message }),
+=======
+      message: t('Failed to fetch clients: {error}', {
+        error: error.message,
+      }),
+>>>>>>> Stashed changes
       type: 'error',
     })
   } finally {

@@ -57,6 +57,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { formatFileSize } from '../utils/format'
+import { t } from '@shared/i18n'
 import { getProxyTraffic } from '../api/proxy'
 import { t } from '@shared/i18n'
 import type { TrafficResponse } from '../types/proxy'
@@ -107,9 +108,13 @@ const fetchData = () => {
     .catch((err) => {
       ElMessage({
         showClose: true,
+<<<<<<< Updated upstream
         message: t('Get traffic info failed! {error}', {
           error: err instanceof Error ? err.message : String(err),
         }),
+=======
+        message: t('Get traffic info failed! {error}', { error: err }),
+>>>>>>> Stashed changes
         type: 'warning',
       })
     })

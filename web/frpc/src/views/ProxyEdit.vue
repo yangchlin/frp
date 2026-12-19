@@ -55,6 +55,7 @@ import { useProxyStore } from '../stores/proxy'
 import ActionButton from '@shared/components/ActionButton.vue'
 import ConfirmDialog from '@shared/components/ConfirmDialog.vue'
 import ProxyFormLayout from '../components/proxy-form/ProxyFormLayout.vue'
+import { t } from '@shared/i18n'
 import { useResponsive } from '../composables/useResponsive'
 
 const { isMobile } = useResponsive()
@@ -200,11 +201,17 @@ const handleSave = async () => {
     formSaved.value = true
     router.push('/proxies?tab=store')
   } catch (err: any) {
+<<<<<<< Updated upstream
     ElMessage.error(
       t('Operation failed: {error}', {
         error: err.message || t('Unknown error'),
       }),
     )
+=======
+    ElMessage.error(t('Operation failed: {error}', {
+      error: err.message || t('Unknown error'),
+    }))
+>>>>>>> Stashed changes
   } finally {
     saving.value = false
   }

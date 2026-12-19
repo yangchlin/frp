@@ -29,6 +29,7 @@ import { t } from '@shared/i18n'
 import type { VisitorFormData } from '../../types'
 import ConfigField from '../ConfigField.vue'
 import ConfigSection from '../ConfigSection.vue'
+import { t } from '@shared/i18n'
 
 const pluginOptions = computed(() => [
   { label: t('None'), value: '' },

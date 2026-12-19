@@ -8,29 +8,29 @@
 
 frp 是一个专注于内网穿透的高性能的反向代理应用，支持 TCP、UDP、HTTP、HTTPS 等多种协议，且支持 P2P 通信。可以将内网服务以安全、便捷的方式通过具有公网 IP 节点的中转暴露到公网。
 
-## Sponsors
+## 赞助商
 
 frp 是一个完全开源的项目，我们的开发工作完全依靠赞助者们的支持。如果你愿意加入他们的行列，请考虑 [赞助 frp 的开发](https://github.com/sponsors/fatedier)。
 
-<h3 align="center">Gold Sponsors</h3>
+<h3 align="center">金牌赞助商</h3>
 <!--gold sponsors start-->
 <p align="center">
   <a href="https://github.com/beclab/Olares" target="_blank">
     <img width="420px" src="https://raw.githubusercontent.com/fatedier/frp/dev/doc/pic/sponsor_olares.jpeg">
 	<br>
-	<b>The sovereign cloud that puts you in control</b>
+	<b>让您掌控一切的自主云</b>
 	<br>
-	<sub>An open source, self-hosted alternative to public clouds, built for data ownership and privacy</sub>
+	<sub>一个开源、可自托管的公有云替代方案，专为数据所有权和隐私而打造</sub>
   </a>
 </p>
 
 <div align="center">
 
-## Recall.ai - API for meeting recordings
+## Recall.ai - 会议录制 API
 
-If you're looking for a meeting recording API, consider checking out [Recall.ai](https://www.recall.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=fatedier-frp),
+如果您正在寻找会议录制 API，不妨看看 [Recall.ai](https://www.recall.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=fatedier-frp)，
 
-an API that records Zoom, Google Meet, Microsoft Teams, in-person meetings, and more.
+它是一个可以录制 Zoom、Google Meet、Microsoft Teams、线下会议等内容的 API。
 
 </div>
 
@@ -38,7 +38,7 @@ an API that records Zoom, Google Meet, Microsoft Teams, in-person meetings, and 
   <a href="https://jb.gg/frp" target="_blank">
     <img width="420px" src="https://raw.githubusercontent.com/fatedier/frp/dev/doc/pic/sponsor_jetbrains.jpg">
 	<br>
-	<b>The complete IDE crafted for professional Go developers</b>
+	<b>专为专业 Go 开发者打造的完整 IDE</b>
   </a>
 </p>
 
@@ -105,7 +105,7 @@ frp 是一个免费且开源的项目，我们欢迎任何人为其开发和进�
 
 如果您觉得 frp 对你有帮助，欢迎给予我们一定的捐助来维持项目的长期发展。
 
-### Sponsors
+### 赞助商
 
 长期赞助可以帮助我们保持项目的持续发展。
 

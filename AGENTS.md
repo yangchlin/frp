@@ -1,39 +1,39 @@
 # AGENTS.md
 
-## Development Commands
+## 开发命令
 
-### Build
-- `make build` - Build both frps and frpc binaries
-- `make frps` - Build server binary only
-- `make frpc` - Build client binary only
-- `make all` - Build everything with formatting
+### 构建
+- `make build` - 构建 frps 和 frpc 两个二进制文件
+- `make frps` - 仅构建服务端二进制文件
+- `make frpc` - 仅构建客户端二进制文件
+- `make all` - 构建全部内容并执行格式化
 
-### Testing
-- `make test` - Run unit tests
-- `make e2e` - Run end-to-end tests
-- `make e2e-trace` - Run e2e tests with trace logging
-- `make alltest` - Run all tests including vet, unit tests, and e2e
+### 测试
+- `make test` - 运行单元测试
+- `make e2e` - 运行端到端测试
+- `make e2e-trace` - 运行带 trace 日志的端到端测试
+- `make alltest` - 运行所有测试，包括 vet、单元测试和端到端测试
 
-### Code Quality
-- `make fmt` - Run go fmt
-- `make fmt-more` - Run gofumpt for more strict formatting
-- `make gci` - Run gci import organizer
-- `make vet` - Run go vet
-- `golangci-lint run` - Run comprehensive linting (configured in .golangci.yml)
+### 代码质量
+- `make fmt` - 运行 go fmt
+- `make fmt-more` - 运行 gofumpt 进行更严格的格式化
+- `make gci` - 运行 gci 导入整理
+- `make vet` - 运行 go vet
+- `golangci-lint run` - 运行全面的代码检查（配置位于 .golangci.yml）
 
-### Assets
-- `make web` - Build web dashboards (frps and frpc)
+### 资源
+- `make web` - 构建 Web 仪表盘（frps 和 frpc）
 
-### Cleanup
-- `make clean` - Remove built binaries and temporary files
+### 清理
+- `make clean` - 删除已构建的二进制文件和临时文件
 
-## Testing
+## 测试
 
-- E2E tests using Ginkgo/Gomega framework
-- Mock servers in `/test/e2e/mock/`
-- Run: `make e2e` or `make alltest`
+- 使用 Ginkgo/Gomega 框架的端到端测试
+- 模拟服务器位于 `/test/e2e/mock/`
+- 运行：`make e2e` 或 `make alltest`
 
-## Agent Runbooks
+## Agent 操作手册
 
-Operational procedures for agents are in `doc/agents/`:
-- `doc/agents/release.md` - Release process
+Agent 的操作流程位于 `doc/agents/`：
+- `doc/agents/release.md` - 发布流程

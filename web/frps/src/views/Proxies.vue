@@ -33,6 +33,7 @@
 
         <div class="type-tabs">
           <button
+<<<<<<< Updated upstream
             v-for="proxyType in proxyTypes"
             :key="proxyType.value"
             class="type-tab"
@@ -40,6 +41,15 @@
             @click="activeType = proxyType.value"
           >
             {{ proxyType.label }}
+=======
+            v-for="type in proxyTypes"
+            :key="type.value"
+            class="type-tab"
+            :class="{ active: activeType === type.value }"
+            @click="activeType = type.value"
+          >
+            {{ type.label }}
+>>>>>>> Stashed changes
           </button>
         </div>
       </div>
@@ -100,6 +110,7 @@ import {
   SUDPProxy,
 } from '../utils/proxy'
 import ProxyCard from '../components/ProxyCard.vue'
+import { t } from '@shared/i18n'
 import {
   getProxiesV2,
   clearOfflineProxies as apiClearOfflineProxies,
@@ -243,7 +254,13 @@ const fetchData = async (silent = false) => {
     if (seq !== requestSeq) return
     ElMessage({
       showClose: true,
+<<<<<<< Updated upstream
       message: t('Failed to fetch proxies: {error}', { error: error.message }),
+=======
+      message: t('Failed to fetch proxies: {error}', {
+        error: error.message,
+      }),
+>>>>>>> Stashed changes
       type: 'error',
     })
   } finally {

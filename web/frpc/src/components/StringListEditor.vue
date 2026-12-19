@@ -10,7 +10,11 @@
       <div v-for="(item, index) in modelValue" :key="index" class="item-row">
         <el-input
           :model-value="item"
+<<<<<<< Updated upstream
           :placeholder="placeholder || t('Enter value')"
+=======
+          :placeholder="placeholderText"
+>>>>>>> Stashed changes
           @update:model-value="updateItem(index, $event)"
         />
         <button class="item-remove" @click="removeItem(index)">
@@ -30,6 +34,10 @@
 </template>
 
 <script setup lang="ts">
+<<<<<<< Updated upstream
+=======
+import { computed } from 'vue'
+>>>>>>> Stashed changes
 import { t } from '@shared/i18n'
 
 const props = withDefaults(
@@ -47,6 +55,8 @@ const props = withDefaults(
 const emit = defineEmits<{
   'update:modelValue': [value: string[]]
 }>()
+
+const placeholderText = computed(() => props.placeholder || t('Enter value'))
 
 const addItem = () => {
   emit('update:modelValue', [...(props.modelValue || []), ''])
