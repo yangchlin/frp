@@ -3,22 +3,19 @@ name: Build binaries
 on:
   workflow_dispatch:
     inputs:
-      goos:
-        description: 'GOOS (linux, windows, darwin, freebsd, ...)'
+      target:
+        description: '选择要编译的目标平台；不确定就保持“全部常见平台（推荐）”'
         required: true
-        default: 'linux'
-      goarch:
-        description: 'GOARCH (amd64, arm64, arm, mips, mipsle, ...)'
-        required: true
-        default: 'amd64'
-      goarm:
-        description: 'GOARM for arm (e.g. 7). Leave empty unless GOARCH=arm.'
-        required: false
-        default: ''
-      gomips:
-        description: 'GOMIPS for mips/mipsle (softfloat or hardfloat). Leave empty unless GOARCH is mips/mipsle.'
-        required: false
-        default: ''
+        default: '全部常见平台（推荐）'
+        type: choice
+        options:
+          - '全部常见平台（推荐）'
+          - 'OpenWrt 路由器（MIPS 小端）'
+          - 'Linux x86_64'
+          - 'Linux ARM64'
+          - 'Linux ARMv7'
+          - 'Linux MIPS 大端'
+          - 'Windows x86_64'
 
 permissions:
   contents: read
@@ -34,7 +31,6 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: '1.26'
-          cache: false
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -48,38 +44,107 @@ jobs:
           npm run build --workspace frps
           npm run build --workspace frpc
 
-      - name: Build frps and frpc
+      - name: Build binaries
         env:
-          GOOS: ${{ inputs.goos }}
-          GOARCH: ${{ inputs.goarch }}
-          CGO_ENABLED: '0'
+          TARGET: ${{ inputs.target }}
         run: |
           set -euo pipefail
-          if [ -n "${{ inputs.goarm }}" ]; then
-            export GOARM="${{ inputs.goarm }}"
-          fi
-          if [ -n "${{ inputs.gomips }}" ]; then
-            export GOMIPS="${{ inputs.gomips }}"
-          fi
-          target="${GOOS}_${GOARCH}"
-          if [ -n "${{ inputs.goarm }}" ]; then
-            target="${target}_armv${{ inputs.goarm }}"
-          fi
-          if [ -n "${{ inputs.gomips }}" ]; then
-            target="${target}_${{ inputs.gomips }}"
-          fi
-          exe=""
-          if [ "$GOOS" = "windows" ]; then
-            exe=".exe"
-          fi
           mkdir -p dist
-          go build -trimpath -ldflags "-s -w" -tags frps -o "dist/frps_${target}${exe}" ./cmd/frps
-          go build -trimpath -ldflags "-s -w" -tags frpc -o "dist/frpc_${target}${exe}" ./cmd/frpc
-          ls -l dist
+
+          build_target() {
+            local goos="$1"
+            local goarch="$2"
+            local goarm="${3:-}"
+            local gomips="${4:-}"
+            local name="${goos}_${goarch}"
+            if [ -n "$goarm" ]; then
+              name="${name}_armv${goarm}"
+            fi
+            if [ -n "$gomips" ]; then
+              name="${name}_${gomips}"
+            fi
+            local exe=""
+            if [ "$goos" = "windows" ]; then
+              exe=".exe"
+            fi
+
+            unset GOARM GOMIPS
+            export GOOS="$goos"
+            export GOARCH="$goarch"
+            export CGO_ENABLED=0
+            if [ -n "$goarm" ]; then
+              export GOARM="$goarm"
+            fi
+            if [ -n "$gomips" ]; then
+              export GOMIPS="$gomips"
+            fi
+
+            echo "== Building ${name} =="
+            go build -trimpath -ldflags "-s -w" -tags frps -o "dist/frps_${name}${exe}" ./cmd/frps
+            go build -trimpath -ldflags "-s -w" -tags frpc -o "dist/frpc_${name}${exe}" ./cmd/frpc
+          }
+
+          case "$TARGET" in
+            '全部常见平台（推荐）')
+              build_target linux amd64
+              build_target linux arm64
+              build_target linux arm 7
+              build_target linux mipsle '' softfloat
+              build_target linux mips '' softfloat
+              build_target windows amd64
+              ;;
+            'OpenWrt 路由器（MIPS 小端）')
+              build_target linux mipsle '' softfloat
+              ;;
+            'Linux x86_64')
+              build_target linux amd64
+              ;;
+            'Linux ARM64')
+              build_target linux arm64
+              ;;
+            'Linux ARMv7')
+              build_target linux arm 7
+              ;;
+            'Linux MIPS 大端')
+              build_target linux mips '' softfloat
+              ;;
+            'Windows x86_64')
+              build_target windows amd64
+              ;;
+            *)
+              echo "Unknown target: $TARGET" >&2
+              exit 1
+              ;;
+          esac
+
+          cat > dist/README.txt <<'EOF'
+          frp 编译结果说明
+
+          frps = 服务端，frpc = 客户端。
+
+          OpenWrt 路由器（CR660X / Newifi D2 / K2 / RT-N56U 等 MIPS 小端）：
+            frps_linux_mipsle_softfloat
+            frpc_linux_mipsle_softfloat
+
+          Linux x86_64（软路由 / 服务器 / 虚拟机）：
+            frps_linux_amd64
+            frpc_linux_amd64
+
+          Linux ARM64：
+            frps_linux_arm64
+            frpc_linux_arm64
+
+          Windows x86_64：
+            frps_windows_amd64.exe
+            frpc_windows_amd64.exe
+
+          其他文件按文件名中的系统和 CPU 架构选择即可。
+          EOF
+          ls -lh dist
 
       - name: Upload binaries
         uses: actions/upload-artifact@v4
         with:
-          name: frp-${{ inputs.goos }}-${{ inputs.goarch }}
+          name: frp-binaries
           path: dist/*
           if-no-files-found: error
