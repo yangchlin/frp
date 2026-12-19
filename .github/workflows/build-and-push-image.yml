@@ -1,57 +1,61 @@
-name: Build Image and Publish to Dockerhub & GPR
+# 作用：手动构建 frpc / frps 的 Docker 镜像，并推送到 DockerHub 和 GHCR。
+# 注意：这是 frp 上游原有的工作流，需要先在仓库 Secrets 中配置：
+#   DOCKERHUB_USERNAME、DOCKERHUB_PASSWORD、GPR_TOKEN
+# 为避免每次发布 Release 都自动运行并因缺少密钥而失败，这里已改为仅手动触发。
+name: 构建并推送 Docker 镜像（DockerHub + GHCR）
 
 on:
-  release:
-    types: [ published ]
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Image tag'
+        description: '镜像标签，例如 test、v0.72.1-cn'
         required: true
         default: 'test'
+
 permissions:
   contents: read
 
 jobs:
   image:
-    name: Build Image from Dockerfile and binaries
+    name: 用 Dockerfile 构建并推送镜像
     runs-on: ubuntu-latest
     steps:
-      # environment
-      - name: Checkout
+      - name: 检出代码
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: '0'
 
-      - name: Set up QEMU
+      - name: 配置 QEMU（用于跨架构构建）
         uses: docker/setup-qemu-action@v4
 
-      - name: Set up Docker Buildx
+      - name: 配置 Docker Buildx
         uses: docker/setup-buildx-action@v4
 
-      # get image tag name
-      - name: Get Image Tag Name
+      # 获取本次使用的镜像标签
+      - name: 获取镜像标签
         run: |
           if [ x${{ github.event.inputs.tag }} == x"" ]; then
             echo "TAG_NAME=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
           else
             echo "TAG_NAME=${{ github.event.inputs.tag }}" >> $GITHUB_ENV
           fi
-      - name: Login to DockerHub
+
+      - name: 登录 DockerHub
         uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
 
-      - name: Login to the GPR
+      - name: 登录 GHCR
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GPR_TOKEN }}
 
-      # prepare image tags
-      - name: Prepare Image Tags
+      # 注意：下面的镜像名沿用上游的 fatedier/*；
+      # 在自己的仓库中使用时，需要改成自己的 DockerHub / GitHub 用户名。
+      - name: 准备镜像标签
         run: |
           echo "DOCKERFILE_FRPC_PATH=dockerfiles/Dockerfile-for-frpc" >> $GITHUB_ENV
           echo "DOCKERFILE_FRPS_PATH=dockerfiles/Dockerfile-for-frps" >> $GITHUB_ENV
@@ -60,7 +64,7 @@ jobs:
           echo "TAG_FRPC_GPR=ghcr.io/fatedier/frpc:${{ env.TAG_NAME }}" >> $GITHUB_ENV
           echo "TAG_FRPS_GPR=ghcr.io/fatedier/frps:${{ env.TAG_NAME }}" >> $GITHUB_ENV
 
-      - name: Build and push frpc
+      - name: 构建并推送 frpc 镜像
         uses: docker/build-push-action@v7
         with:
           context: .
@@ -71,7 +75,7 @@ jobs:
             ${{ env.TAG_FRPC }}
             ${{ env.TAG_FRPC_GPR }}
 
-      - name: Build and push frps
+      - name: 构建并推送 frps 镜像
         uses: docker/build-push-action@v7
         with:
           context: .

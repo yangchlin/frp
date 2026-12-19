@@ -1,4 +1,5 @@
-name: Build binaries
+# 作用：手动编译 frp 的全部平台安装包，上传到 Actions Artifact，并自动创建/更新 GitHub Release。
+name: 构建全部平台并发布 Release
 
 on:
   workflow_dispatch:
@@ -8,32 +9,33 @@ permissions:
 
 jobs:
   build:
+    name: 构建并发布
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: 检出代码
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Go
+      - name: 配置 Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: '1.26'
 
-      - name: Set up Node.js
+      - name: 配置 Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
 
-      - name: Build all release packages
+      - name: 编译全部平台并打包
         run: |
           mkdir -p bin release/packages
           ./package.sh
 
-      - name: Generate checksums
+      - name: 生成 SHA256 校验文件
         run: |
           cd release/packages
           sha256sum * > ../frp_sha256_checksums.txt
 
-      - name: Upload release packages
+      - name: 上传构建产物到 Actions
         uses: actions/upload-artifact@v4
         with:
           name: frp-release-packages
@@ -42,7 +44,7 @@ jobs:
             release/frp_sha256_checksums.txt
           if-no-files-found: error
 
-      - name: Publish GitHub Release
+      - name: 发布到 GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

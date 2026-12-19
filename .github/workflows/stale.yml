@@ -1,35 +1,42 @@
-name: "Close stale issues and PRs"
+# 作用：每天检查一次 Issue 和 Pull Request。
+# 超过 14 天没有活动的会被自动标记为 stale（不活跃），再过 3 天仍未活动则自动关闭。
+name: 自动关闭长期无活动的 Issue 和 PR
+
 on:
   schedule:
-  - cron: "20 0 * * *"
+    # 每天 UTC 00:20 运行，即北京时间 08:20
+    - cron: "20 0 * * *"
   workflow_dispatch:
     inputs:
       debug-only:
-        description: 'In debug mod'
+        description: '仅调试模式（填 true 表示只检查、不关闭）'
         required: false
         default: 'false'
+
 permissions:
   contents: read
 
 jobs:
   stale:
+    name: 清理长期无活动条目
     permissions:
-      issues: write  # for actions/stale to close stale issues
-      pull-requests: write  # for actions/stale to close stale PRs
+      issues: write  # 允许标记和关闭 Issue
+      pull-requests: write  # 允许标记和关闭 PR
       actions: write
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/stale@v10
-      with:
-        stale-issue-message: 'Issues go stale after 14d of inactivity. Stale issues rot after an additional 3d of inactivity and eventually close.'
-        stale-pr-message: "PRs go stale after 14d of inactivity. Stale PRs rot after an additional 3d of inactivity and eventually close."
-        stale-issue-label: 'lifecycle/stale'
-        exempt-issue-labels: 'bug,doc,enhancement,future,proposal,question,testing,todo,easy,help wanted,assigned'
-        stale-pr-label: 'lifecycle/stale'
-        exempt-pr-labels: 'bug,doc,enhancement,future,proposal,question,testing,todo,easy,help wanted,assigned'
-        days-before-stale: 14
-        days-before-close: 3
-        debug-only: ${{ github.event.inputs.debug-only }}
-        exempt-all-pr-milestones: true
-        exempt-all-pr-assignees: true
-        operations-per-run: 200
+      - name: 标记并关闭长期无活动条目
+        uses: actions/stale@v10
+        with:
+          stale-issue-message: '此 Issue 已有 14 天没有活动，将在 3 天后自动关闭。'
+          stale-pr-message: '此 PR 已有 14 天没有活动，将在 3 天后自动关闭。'
+          stale-issue-label: 'lifecycle/stale'
+          exempt-issue-labels: 'bug,doc,enhancement,future,proposal,question,testing,todo,easy,help wanted,assigned'
+          stale-pr-label: 'lifecycle/stale'
+          exempt-pr-labels: 'bug,doc,enhancement,future,proposal,question,testing,todo,easy,help wanted,assigned'
+          days-before-stale: 14
+          days-before-close: 3
+          debug-only: ${{ github.event.inputs.debug-only }}
+          exempt-all-pr-milestones: true
+          exempt-all-pr-assignees: true
+          operations-per-run: 200

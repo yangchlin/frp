@@ -1,31 +1,43 @@
-name: golangci-lint
+# 作用：推送到 master/dev 分支或提交 Pull Request 时，自动进行代码检查，
+# 并测试、构建 Web 前端。不需要额外配置密钥。
+name: 代码检查（golangci-lint）
+
 on:
   push:
     branches:
-    - master
-    - dev
+      - master
+      - dev
   pull_request:
+
 permissions:
   contents: read
-  # Optional: allow read access to pull request. Use with `only-new-issues` option.
+  # 读取 Pull Request 信息（代码检查可选使用）
   pull-requests: read
+
 jobs:
   golangci:
-    name: lint
+    name: 代码检查
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-      with:
-        go-version: '1.26'
-        cache: false
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-      with:
-        node-version: '22'
-    - name: Test and build web assets
-      run: make web-ci
-    - name: golangci-lint
-      uses: golangci/golangci-lint-action@v9
-      with:
-        # Optional: version of golangci-lint to use in form of v1.2 or v1.2.3 or `latest` to use the latest version
-        version: v2.16.0
+      - name: 检出代码
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: 配置 Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.26'
+          cache: false
+
+      - name: 配置 Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+
+      - name: 测试并构建 Web 前端
+        run: make web-ci
+
+      - name: 运行 golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          # 版本可写为 v2.16.0，或 latest
+          version: v2.16.0

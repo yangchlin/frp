@@ -1,35 +1,43 @@
-name: goreleaser
+# 作用：frp 上游官方使用的发布流程（GoReleaser），手动运行后会编译并上传 Release。
+# 注意：运行前需要配置 GPR_TOKEN 密钥，且 .goreleaser.yml 中写死了上游仓库 fatedier/frp；
+# 本仓库一般使用“构建全部平台并发布 Release”工作流即可，不需要运行这个。
+name: 上游官方发布流程（GoReleaser，一般不用）
 
 on:
   workflow_dispatch:
 
 jobs:
   goreleaser:
+    name: 使用 GoReleaser 发布
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: 检出代码
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - name: Set up Go
+      - name: 配置 Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: '1.26'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+
+      - name: 配置 Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
-      - name: Build web assets (frps)
+
+      - name: 构建 frps 前端
         run: make build
         working-directory: web/frps
-      - name: Build web assets (frpc)
+
+      - name: 构建 frpc 前端
         run: make build
         working-directory: web/frpc
-      - name: Make All
-        run: |
-          ./package.sh
 
-      - name: Run GoReleaser
+      - name: 编译并打包
+        run: ./package.sh
+
+      - name: 使用 GoReleaser 发布
         uses: goreleaser/goreleaser-action@v7
         with:
           version: latest
