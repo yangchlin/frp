@@ -5,7 +5,9 @@
       <a class="breadcrumb-link" @click="goBack">
         <el-icon><ArrowLeft /></el-icon>
       </a>
-      <router-link to="/clients" class="breadcrumb-item">Clients</router-link>
+      <router-link to="/clients" class="breadcrumb-item">{{
+        t('Clients')
+      }}</router-link>
       <span class="breadcrumb-separator">/</span>
       <span class="breadcrumb-current">{{
         client?.displayName || route.params.key
@@ -46,7 +48,7 @@
                 class="status-badge"
                 :class="client.online ? 'online' : 'offline'"
               >
-                {{ client.online ? 'Online' : 'Offline' }}
+                {{ client.online ? t('Online') : t('Offline') }}
               </span>
             </div>
           </div>
@@ -54,24 +56,24 @@
           <!-- Info Section -->
           <div class="info-section">
             <div class="info-item">
-              <span class="info-label">Connections</span>
+              <span class="info-label">{{ t('Connections') }}</span>
               <span class="info-value">{{ client.status.curConns }}</span>
             </div>
             <div class="info-item">
-              <span class="info-label">Run ID</span>
+              <span class="info-label">{{ t('Run ID') }}</span>
               <span class="info-value">{{ client.runID }}</span>
             </div>
             <div v-if="client.wireProtocol" class="info-item">
-              <span class="info-label">Protocol</span>
+              <span class="info-label">{{ t('Protocol') }}</span>
               <span class="info-value">{{ client.wireProtocol }}</span>
             </div>
             <div class="info-item">
-              <span class="info-label">First Connected</span>
+              <span class="info-label">{{ t('First Connected') }}</span>
               <span class="info-value">{{ client.firstConnectedAgo }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">{{
-                client.online ? 'Connected' : 'Disconnected'
+                client.online ? t('Connected') : t('Disconnected')
               }}</span>
               <span class="info-value">{{
                 client.online ? client.lastConnectedAgo : client.disconnectedAgo
@@ -84,12 +86,12 @@
         <div class="proxies-card">
           <div class="proxies-header">
             <div class="proxies-title">
-              <h2>Proxies</h2>
+              <h2>{{ t('Proxies') }}</h2>
               <span class="proxies-count">{{ total }}</span>
             </div>
             <el-input
               v-model="proxySearch"
-              placeholder="Search proxies..."
+              :placeholder="t('Search proxies...')"
               :prefix-icon="Search"
               clearable
               class="proxy-search"
@@ -98,7 +100,7 @@
           <div class="proxies-body">
             <div v-if="proxiesLoading" class="loading-state">
               <el-icon class="is-loading"><Loading /></el-icon>
-              <span>Loading...</span>
+              <span>{{ t('Loading...') }}</span>
             </div>
             <div v-else-if="proxies.length > 0" class="proxies-list">
               <ProxyCard
@@ -109,10 +111,14 @@
               />
             </div>
             <div v-else-if="proxySearch.trim()" class="empty-state">
-              <p>No proxies match "{{ proxySearch }}"</p>
+              <p>
+                {{
+                  t('No proxies match "{query}"', { query: proxySearch })
+                }}
+              </p>
             </div>
             <div v-else class="empty-state">
-              <p>No proxies found</p>
+              <p>{{ t('No proxies found') }}</p>
             </div>
           </div>
           <div v-if="total > 0" class="pagination-section">
@@ -130,10 +136,10 @@
       </template>
 
       <div v-else-if="!loading" class="not-found">
-        <h2>Client not found</h2>
-        <p>The client doesn't exist or has been removed.</p>
+        <h2>{{ t('Client not found') }}</h2>
+        <p>{{ t("The client doesn't exist or has been removed.") }}</p>
         <router-link to="/clients">
-          <el-button type="primary">Back to Clients</el-button>
+          <el-button type="primary">{{ t('Back to Clients') }}</el-button>
         </router-link>
       </div>
     </div>
@@ -160,6 +166,7 @@ import {
 } from '../utils/proxy'
 import { getServerInfo } from '../api/server'
 import ProxyCard from '../components/ProxyCard.vue'
+import { t } from '@shared/i18n'
 import type { ProxyStatsInfo } from '../types/proxy'
 import type { ServerInfo } from '../types/server'
 
@@ -207,7 +214,9 @@ const fetchClient = async (): Promise<boolean> => {
     client.value = new Client(data)
     return true
   } catch (error: any) {
-    ElMessage.error('Failed to fetch client: ' + error.message)
+    ElMessage.error(
+      t('Failed to fetch client: {error}', { error: error.message }),
+    )
     return false
   } finally {
     loading.value = false
@@ -306,7 +315,9 @@ const fetchProxies = async () => {
     pageSize.value = data.pageSize
   } catch (error: any) {
     if (seq !== requestSeq) return
-    ElMessage.error('Failed to fetch proxies: ' + error.message)
+    ElMessage.error(
+      t('Failed to fetch proxies: {error}', { error: error.message }),
+    )
   } finally {
     if (seq === requestSeq) {
       proxiesLoading.value = false

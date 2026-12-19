@@ -1,12 +1,13 @@
 <template>
-  <ConfigSection title="NAT Traversal" collapsible :readonly="readonly" :has-value="form.natTraversalDisableAssistedAddrs">
-    <ConfigField label="Disable Assisted Addresses" type="switch" v-model="form.natTraversalDisableAssistedAddrs"
-      tip="Only use STUN-discovered public addresses" :readonly="readonly" />
+  <ConfigSection :title="t('NAT Traversal')" collapsible :readonly="readonly" :has-value="form.natTraversalDisableAssistedAddrs">
+    <ConfigField :label="t('Disable Assisted Addresses')" type="switch" v-model="form.natTraversalDisableAssistedAddrs"
+      :tip="t('Only use STUN-discovered public addresses')" :readonly="readonly" />
   </ConfigSection>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { t } from '@shared/i18n'
 import type { ProxyFormData } from '../../types'
 import ConfigSection from '../ConfigSection.vue'
 import ConfigField from '../ConfigField.vue'

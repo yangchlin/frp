@@ -37,7 +37,7 @@
       selectable
       full-width
       filterable
-      :filter-placeholder="placeholder || 'Select...'"
+      :filter-placeholder="placeholder || t('Select...')"
       @update:model-value="$emit('update:modelValue', $event)"
     >
       <template #default="{ filterText }">
@@ -64,8 +64,8 @@
     <KeyValueEditor
       v-else-if="type === 'kv'"
       :model-value="modelValue"
-      :key-placeholder="keyPlaceholder"
-      :value-placeholder="valuePlaceholder"
+      :key-placeholder="keyPlaceholder || t('Key')"
+      :value-placeholder="valuePlaceholder || t('Value')"
       @update:model-value="$emit('update:modelValue', $event)"
     />
     <!-- tags (string array) -->
@@ -92,8 +92,8 @@
     <KeyValueEditor
       v-else-if="type === 'kv'"
       :model-value="modelValue || []"
-      :key-placeholder="keyPlaceholder"
-      :value-placeholder="valuePlaceholder"
+      :key-placeholder="keyPlaceholder || t('Key')"
+      :value-placeholder="valuePlaceholder || t('Value')"
       readonly
     />
     <!-- tags readonly -->
@@ -117,6 +117,7 @@ import KeyValueEditor from './KeyValueEditor.vue'
 import StringListEditor from './StringListEditor.vue'
 import PopoverMenu from '@shared/components/PopoverMenu.vue'
 import PopoverMenuItem from '@shared/components/PopoverMenuItem.vue'
+import { t } from '@shared/i18n'
 
 const props = withDefaults(
   defineProps<{
@@ -145,8 +146,8 @@ const props = withDefaults(
     options: () => [],
     min: undefined,
     max: undefined,
-    keyPlaceholder: 'Key',
-    valuePlaceholder: 'Value',
+    keyPlaceholder: '',
+    valuePlaceholder: '',
   },
 )
 

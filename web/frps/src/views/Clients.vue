@@ -3,8 +3,10 @@
     <div class="page-header">
       <div class="header-top">
         <div class="title-section">
-          <h1 class="page-title">Clients</h1>
-          <p class="page-subtitle">Manage connected clients and their status</p>
+          <h1 class="page-title">{{ t('Clients') }}</h1>
+          <p class="page-subtitle">
+            {{ t('Manage connected clients and their status') }}
+          </p>
         </div>
         <div class="status-tabs">
           <button
@@ -26,7 +28,7 @@
       <div class="search-section">
         <el-input
           v-model="searchText"
-          placeholder="Search clients..."
+          :placeholder="t('Search clients...')"
           :prefix-icon="Search"
           clearable
           class="search-input"
@@ -43,7 +45,7 @@
         />
       </div>
       <div v-else-if="!loading" class="empty-state">
-        <el-empty description="No clients found" />
+        <el-empty :description="t('No clients found')" />
       </div>
     </div>
 
@@ -68,6 +70,7 @@ import { Search } from '@element-plus/icons-vue'
 import { Client } from '../utils/client'
 import ClientCard from '../components/ClientCard.vue'
 import { getClientsV2 } from '../api/client'
+import { t } from '@shared/i18n'
 
 const clients = ref<Client[]>([])
 const loading = ref(false)
@@ -84,17 +87,17 @@ let requestSeq = 0
 const statusTabs = computed(() => [
   {
     value: 'all' as const,
-    label: 'All',
+    label: t('All'),
     count: statusFilter.value === 'all' ? total.value : null,
   },
   {
     value: 'online' as const,
-    label: 'Online',
+    label: t('Online'),
     count: statusFilter.value === 'online' ? total.value : null,
   },
   {
     value: 'offline' as const,
-    label: 'Offline',
+    label: t('Offline'),
     count: statusFilter.value === 'offline' ? total.value : null,
   },
 ])
@@ -126,7 +129,7 @@ const fetchData = async (silent = false) => {
     if (seq !== requestSeq) return
     ElMessage({
       showClose: true,
-      message: 'Failed to fetch clients: ' + error.message,
+      message: t('Failed to fetch clients: {error}', { error: error.message }),
       type: 'error',
     })
   } finally {

@@ -1,17 +1,17 @@
 <template>
-  <ConfigSection title="Connection" :readonly="readonly">
+  <ConfigSection :title="t('Connection')" :readonly="readonly">
     <div class="field-row two-col">
-      <ConfigField label="Server Name" type="text" v-model="form.serverName" prop="serverName"
-        placeholder="Name of the proxy to visit" :readonly="readonly" />
-      <ConfigField label="Server User" type="text" v-model="form.serverUser"
-        placeholder="Leave empty for same user" :readonly="readonly" />
+      <ConfigField :label="t('Server Name')" type="text" v-model="form.serverName" prop="serverName"
+        :placeholder="t('Name of the proxy to visit')" :readonly="readonly" />
+      <ConfigField :label="t('Server User')" type="text" v-model="form.serverUser"
+        :placeholder="t('Leave empty for same user')" :readonly="readonly" />
     </div>
-    <ConfigField label="Secret Key" type="password" v-model="form.secretKey"
-      placeholder="Shared secret" :readonly="readonly" />
+    <ConfigField :label="t('Secret Key')" type="password" v-model="form.secretKey"
+      :placeholder="t('Shared secret')" :readonly="readonly" />
     <div class="field-row two-col">
-      <ConfigField label="Bind Address" type="text" v-model="form.bindAddr"
+      <ConfigField :label="t('Bind Address')" type="text" v-model="form.bindAddr"
         placeholder="127.0.0.1" :readonly="readonly" />
-      <ConfigField label="Bind Port" type="number" v-model="form.bindPort"
+      <ConfigField :label="t('Bind Port')" type="number" v-model="form.bindPort"
         :min="bindPortMin" :max="65535" prop="bindPort" :readonly="readonly"
         :tip="bindPortTip" />
     </div>
@@ -20,6 +20,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { t } from '@shared/i18n'
 import type { VisitorFormData } from '../../types'
 import ConfigSection from '../ConfigSection.vue'
 import ConfigField from '../ConfigField.vue'
@@ -39,7 +40,7 @@ const form = computed({
 const bindPortMin = computed(() => (form.value.type === 'sudp' ? 1 : undefined))
 const bindPortTip = computed(() => form.value.type === 'sudp'
   ? ''
-  : 'Use -1 to skip the local listener when connections come from another visitor or plugin.')
+  : t('Use -1 to skip the local listener when connections come from another visitor or plugin.'))
 </script>
 
 <style scoped lang="scss">

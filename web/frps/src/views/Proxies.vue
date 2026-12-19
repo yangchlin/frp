@@ -3,17 +3,19 @@
     <div class="page-header">
       <div class="header-top">
         <div class="title-section">
-          <h1 class="page-title">Proxies</h1>
-          <p class="page-subtitle">View and manage all proxy configurations</p>
+          <h1 class="page-title">{{ t('Proxies') }}</h1>
+          <p class="page-subtitle">
+            {{ t('View and manage all proxy configurations') }}
+          </p>
         </div>
 
         <div class="actions-section">
           <ActionButton variant="outline" size="small" @click="refreshData">
-            Refresh
+            {{ t('Refresh') }}
           </ActionButton>
 
           <ActionButton variant="outline" size="small" danger @click="showClearDialog = true">
-            Clear Offline
+            {{ t('Clear Offline') }}
           </ActionButton>
         </div>
       </div>
@@ -22,7 +24,7 @@
         <div class="search-row">
           <el-input
             v-model="searchText"
-            placeholder="Search proxies..."
+            :placeholder="t('Search proxies...')"
             :prefix-icon="Search"
             clearable
             class="main-search"
@@ -31,13 +33,13 @@
 
         <div class="type-tabs">
           <button
-            v-for="t in proxyTypes"
-            :key="t.value"
+            v-for="proxyType in proxyTypes"
+            :key="proxyType.value"
             class="type-tab"
-            :class="{ active: activeType === t.value }"
-            @click="activeType = t.value"
+            :class="{ active: activeType === proxyType.value }"
+            @click="activeType = proxyType.value"
           >
-            {{ t.label }}
+            {{ proxyType.label }}
           </button>
         </div>
       </div>
@@ -53,7 +55,7 @@
         />
       </div>
       <div v-else-if="!loading" class="empty-state">
-        <el-empty description="No proxies found" />
+        <el-empty :description="t('No proxies found')" />
       </div>
     </div>
 
@@ -71,9 +73,9 @@
 
     <ConfirmDialog
       v-model="showClearDialog"
-      title="Clear Offline"
-      message="Are you sure you want to clear all offline proxies?"
-      confirm-text="Clear"
+      :title="t('Clear Offline')"
+      :message="t('Are you sure you want to clear all offline proxies?')"
+      :confirm-text="t('Clear')"
       danger
       @confirm="handleClearConfirm"
     />
@@ -81,7 +83,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onUnmounted } from 'vue'
+import { ref, computed, watch, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElPagination } from 'element-plus'
 import { Search } from '@element-plus/icons-vue'
@@ -103,14 +105,15 @@ import {
   clearOfflineProxies as apiClearOfflineProxies,
 } from '../api/proxy'
 import { getServerInfo } from '../api/server'
+import { t } from '@shared/i18n'
 import type { ProxyStatsInfo } from '../types/proxy'
 import type { ServerInfo } from '../types/server'
 
 const route = useRoute()
 const router = useRouter()
 
-const proxyTypes = [
-  { label: 'All', value: 'all' },
+const proxyTypes = computed(() => [
+  { label: t('All'), value: 'all' },
   { label: 'TCP', value: 'tcp' },
   { label: 'UDP', value: 'udp' },
   { label: 'HTTP', value: 'http' },
@@ -119,7 +122,7 @@ const proxyTypes = [
   { label: 'STCP', value: 'stcp' },
   { label: 'XTCP', value: 'xtcp' },
   { label: 'SUDP', value: 'sudp' },
-]
+])
 
 const activeType = ref((route.params.type as string) || 'all')
 const proxies = ref<BaseProxy[]>([])
@@ -240,7 +243,7 @@ const fetchData = async (silent = false) => {
     if (seq !== requestSeq) return
     ElMessage({
       showClose: true,
-      message: 'Failed to fetch proxies: ' + error.message,
+      message: t('Failed to fetch proxies: {error}', { error: error.message }),
       type: 'error',
     })
   } finally {
@@ -287,13 +290,15 @@ const clearOfflineProxies = async () => {
   try {
     await apiClearOfflineProxies()
     ElMessage({
-      message: 'Successfully cleared offline proxies',
+      message: t('Successfully cleared offline proxies'),
       type: 'success',
     })
     fetchData()
   } catch (err: any) {
     ElMessage({
-      message: 'Failed to clear offline proxies: ' + err.message,
+      message: t('Failed to clear offline proxies: {error}', {
+        error: err.message,
+      }),
       type: 'warning',
     })
   }

@@ -1,15 +1,16 @@
 <template>
-  <ConfigSection title="Transport Options" collapsible :readonly="readonly"
+  <ConfigSection :title="t('Transport Options')" collapsible :readonly="readonly"
     :has-value="form.useEncryption || form.useCompression">
     <div class="field-row two-col">
-      <ConfigField label="Use Encryption" type="switch" v-model="form.useEncryption" :readonly="readonly" />
-      <ConfigField label="Use Compression" type="switch" v-model="form.useCompression" :readonly="readonly" />
+      <ConfigField :label="t('Use Encryption')" type="switch" v-model="form.useEncryption" :readonly="readonly" />
+      <ConfigField :label="t('Use Compression')" type="switch" v-model="form.useCompression" :readonly="readonly" />
     </div>
   </ConfigSection>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { t } from '@shared/i18n'
 import type { VisitorFormData } from '../../types'
 import ConfigSection from '../ConfigSection.vue'
 import ConfigField from '../ConfigField.vue'

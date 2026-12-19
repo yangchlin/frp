@@ -7,7 +7,7 @@
           <span class="type-tag">{{ proxy.type.toUpperCase() }}</span>
           <span class="status-pill" :class="statusClass">
             <span class="status-dot"></span>
-            {{ proxy.status }}
+            {{ statusLabel }}
           </span>
         </div>
         <div class="card-address">
@@ -29,19 +29,19 @@
             </template>
             <PopoverMenuItem v-if="proxy.status === 'disabled'" @click="$emit('toggle', proxy, true)">
               <el-icon><Open /></el-icon>
-              Enable
+              {{ t('Enable') }}
             </PopoverMenuItem>
             <PopoverMenuItem v-else @click="$emit('toggle', proxy, false)">
               <el-icon><TurnOff /></el-icon>
-              Disable
+              {{ t('Disable') }}
             </PopoverMenuItem>
             <PopoverMenuItem @click="$emit('edit', proxy)">
               <el-icon><Edit /></el-icon>
-              Edit
+              {{ t('Edit') }}
             </PopoverMenuItem>
             <PopoverMenuItem danger @click="$emit('delete', proxy)">
               <el-icon><Delete /></el-icon>
-              Delete
+              {{ t('Delete') }}
             </PopoverMenuItem>
           </PopoverMenu>
         </div>
@@ -53,6 +53,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { MoreFilled, Edit, Delete, Open, TurnOff } from '@element-plus/icons-vue'
+import { t } from '@shared/i18n'
 import ActionButton from '@shared/components/ActionButton.vue'
 import PopoverMenu from '@shared/components/PopoverMenu.vue'
 import PopoverMenuItem from '@shared/components/PopoverMenuItem.vue'
@@ -79,12 +80,23 @@ defineEmits<{
 }>()
 
 const displaySource = computed(() => {
-  return props.proxy.source === 'store' ? 'store' : 'config'
+  return props.proxy.source === 'store' ? t('Store') : t('Config')
 })
 
 const localDisplay = computed(() => {
-  if (props.proxy.plugin) return `plugin:${props.proxy.plugin}`
+  if (props.proxy.plugin) {
+    return t('plugin: {name}', { name: props.proxy.plugin })
+  }
   return props.proxy.local_addr || ''
+})
+
+const statusLabel = computed(() => {
+  const status = props.proxy.status
+  if (status === 'running') return t('Running')
+  if (status === 'error') return t('Error')
+  if (status === 'disabled') return t('Disabled')
+  if (status === 'waiting') return t('Waiting')
+  return status
 })
 
 const statusClass = computed(() => {

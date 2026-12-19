@@ -6,7 +6,9 @@
         <el-icon><ArrowLeft /></el-icon>
       </a>
       <template v-if="fromClient">
-        <router-link to="/clients" class="breadcrumb-item">Clients</router-link>
+        <router-link to="/clients" class="breadcrumb-item">{{
+          t('Clients')
+        }}</router-link>
         <span class="breadcrumb-separator">/</span>
         <router-link :to="`/clients/${fromClient}`" class="breadcrumb-item">{{
           fromClient
@@ -14,7 +16,9 @@
         <span class="breadcrumb-separator">/</span>
       </template>
       <template v-else>
-        <router-link to="/proxies" class="breadcrumb-item">Proxies</router-link>
+        <router-link to="/proxies" class="breadcrumb-item">{{
+          t('Proxies')
+        }}</router-link>
         <span class="breadcrumb-separator">/</span>
         <router-link
           v-if="proxy?.clientID"
@@ -44,7 +48,7 @@
                 <h1 class="proxy-name">{{ proxy.name }}</h1>
                 <span class="type-tag">{{ proxy.type.toUpperCase() }}</span>
                 <span class="status-badge" :class="proxy.status">
-                  {{ proxy.status }}
+                  {{ statusLabel }}
                 </span>
               </div>
               <div class="header-meta">
@@ -62,11 +66,11 @@
                 </router-link>
                 <span v-if="proxy.lastStartTime" class="meta-text">
                   <span class="meta-sep">·</span>
-                  Last Started {{ proxy.lastStartTime }}
+                  {{ t('Last Started') }} {{ proxy.lastStartTime }}
                 </span>
                 <span v-if="proxy.lastCloseTime" class="meta-text">
                   <span class="meta-sep">·</span>
-                  Last Closed {{ proxy.lastCloseTime }}
+                  {{ t('Last Closed') }} {{ proxy.lastCloseTime }}
                 </span>
               </div>
             </div>
@@ -76,15 +80,15 @@
         <!-- Stats Bar -->
         <div class="stats-bar">
           <div v-if="proxy.port" class="stats-item">
-            <span class="stats-label">Port</span>
+            <span class="stats-label">{{ t('Port') }}</span>
             <span class="stats-value">{{ proxy.port }}</span>
           </div>
           <div class="stats-item">
-            <span class="stats-label">Connections</span>
+            <span class="stats-label">{{ t('Connections') }}</span>
             <span class="stats-value">{{ proxy.conns }}</span>
           </div>
           <div class="stats-item">
-            <span class="stats-label">Traffic</span>
+            <span class="stats-label">{{ t('Traffic') }}</span>
             <span class="stats-value">↓ {{ formatTrafficValue(proxy.trafficIn) }} <small>{{ formatTrafficUnit(proxy.trafficIn) }}</small> / ↑ {{ formatTrafficValue(proxy.trafficOut) }} <small>{{ formatTrafficUnit(proxy.trafficOut) }}</small></span>
           </div>
         </div>
@@ -93,7 +97,7 @@
         <div class="config-section">
           <div class="config-section-header">
             <el-icon><Setting /></el-icon>
-            <h2>Configuration</h2>
+            <h2>{{ t('Configuration') }}</h2>
           </div>
 
           <!-- Config Cards Grid -->
@@ -103,9 +107,9 @@
                 <el-icon><Lock /></el-icon>
               </div>
               <div class="config-item-content">
-                <span class="config-item-label">Encryption</span>
+                <span class="config-item-label">{{ t('Encryption') }}</span>
                 <span class="config-item-value">{{
-                  proxy.encryption ? 'Enabled' : 'Disabled'
+                  proxy.encryption ? t('Enabled') : t('Disabled')
                 }}</span>
               </div>
             </div>
@@ -115,9 +119,9 @@
                 <el-icon><Lightning /></el-icon>
               </div>
               <div class="config-item-content">
-                <span class="config-item-label">Compression</span>
+                <span class="config-item-label">{{ t('Compression') }}</span>
                 <span class="config-item-value">{{
-                  proxy.compression ? 'Enabled' : 'Disabled'
+                  proxy.compression ? t('Enabled') : t('Disabled')
                 }}</span>
               </div>
             </div>
@@ -127,7 +131,9 @@
                 <el-icon><Link /></el-icon>
               </div>
               <div class="config-item-content">
-                <span class="config-item-label">Custom Domains</span>
+                <span class="config-item-label">{{
+                  t('Custom Domains')
+                }}</span>
                 <span class="config-item-value">{{ proxy.customDomains }}</span>
               </div>
             </div>
@@ -137,7 +143,7 @@
                 <el-icon><Link /></el-icon>
               </div>
               <div class="config-item-content">
-                <span class="config-item-label">Subdomain</span>
+                <span class="config-item-label">{{ t('Subdomain') }}</span>
                 <span class="config-item-value">{{ proxy.subdomain }}</span>
               </div>
             </div>
@@ -147,7 +153,7 @@
                 <el-icon><Location /></el-icon>
               </div>
               <div class="config-item-content">
-                <span class="config-item-label">Locations</span>
+                <span class="config-item-label">{{ t('Locations') }}</span>
                 <span class="config-item-value">{{ proxy.locations }}</span>
               </div>
             </div>
@@ -157,7 +163,7 @@
                 <el-icon><Tickets /></el-icon>
               </div>
               <div class="config-item-content">
-                <span class="config-item-label">Host Rewrite</span>
+                <span class="config-item-label">{{ t('Host Rewrite') }}</span>
                 <span class="config-item-value">{{
                   proxy.hostHeaderRewrite
                 }}</span>
@@ -169,7 +175,7 @@
                 <el-icon><Cpu /></el-icon>
               </div>
               <div class="config-item-content">
-                <span class="config-item-label">Multiplexer</span>
+                <span class="config-item-label">{{ t('Multiplexer') }}</span>
                 <span class="config-item-value">{{ proxy.multiplexer }}</span>
               </div>
             </div>
@@ -179,7 +185,9 @@
                 <el-icon><Connection /></el-icon>
               </div>
               <div class="config-item-content">
-                <span class="config-item-label">Route By HTTP User</span>
+                <span class="config-item-label">{{
+                  t('Route By HTTP User')
+                }}</span>
                 <span class="config-item-value">{{
                   proxy.routeByHTTPUser
                 }}</span>
@@ -204,7 +212,7 @@
         <!-- Traffic Card -->
         <div class="traffic-card">
           <div class="traffic-header">
-            <h2>Traffic Statistics</h2>
+            <h2>{{ t('Traffic Statistics') }}</h2>
           </div>
           <div class="traffic-body">
             <Traffic :proxy-name="proxyName" />
@@ -213,10 +221,10 @@
       </template>
 
       <div v-else-if="!loading" class="not-found">
-        <h2>Proxy not found</h2>
-        <p>The proxy doesn't exist or has been removed.</p>
+        <h2>{{ t('Proxy not found') }}</h2>
+        <p>{{ t("The proxy doesn't exist or has been removed.") }}</p>
         <router-link to="/proxies">
-          <el-button type="primary">Back to Proxies</el-button>
+          <el-button type="primary">{{ t('Back to Proxies') }}</el-button>
         </router-link>
       </div>
     </div>
@@ -254,6 +262,7 @@ import {
   SUDPProxy,
 } from '../utils/proxy'
 import Traffic from '../components/Traffic.vue'
+import { t } from '@shared/i18n'
 import type { ServerInfo } from '../types/server'
 
 const route = useRoute()
@@ -267,6 +276,13 @@ const fromClient = computed(() => {
 })
 const proxy = ref<BaseProxy | null>(null)
 const loading = ref(true)
+
+const statusLabel = computed(() => {
+  const status = proxy.value?.status
+  if (status === 'online') return t('Online')
+  if (status === 'offline') return t('Offline')
+  return status || ''
+})
 
 const goBack = () => {
   if (window.history.length > 1) {
@@ -397,7 +413,9 @@ const fetchProxy = async () => {
       proxy.value.type = type
     }
   } catch (error: any) {
-    ElMessage.error('Failed to fetch proxy: ' + error.message)
+    ElMessage.error(
+      t('Failed to fetch proxy: {error}', { error: error.message }),
+    )
   } finally {
     loading.value = false
   }

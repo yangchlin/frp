@@ -74,6 +74,7 @@ import {
 } from 'vue'
 import { formItemContextKey, ElInput } from 'element-plus'
 import { ArrowDown, CircleClose } from '@element-plus/icons-vue'
+import { t } from '@shared/i18n'
 
 interface Props {
   width?: number
@@ -102,7 +103,7 @@ const props = withDefaults(defineProps<Props>(), {
   disabled: false,
   fullWidth: false,
   filterable: false,
-  filterPlaceholder: 'Search...',
+  filterPlaceholder: '',
   displayValue: '',
   clearable: false,
 })
@@ -142,9 +143,10 @@ const inputValue = computed(() => {
 })
 
 const inputPlaceholder = computed(() => {
-  if (isOpen.value) return props.filterPlaceholder
-  if (!props.modelValue) return props.displayValue || props.filterPlaceholder
-  return props.filterPlaceholder
+  const placeholder = props.filterPlaceholder || t('Search...')
+  if (isOpen.value) return placeholder
+  if (!props.modelValue) return props.displayValue || placeholder
+  return placeholder
 })
 
 const showClearIcon = computed(() => {

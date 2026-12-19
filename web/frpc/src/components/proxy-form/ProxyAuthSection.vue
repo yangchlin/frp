@@ -1,16 +1,16 @@
 <template>
-  <ConfigSection title="Authentication" :readonly="readonly">
+  <ConfigSection :title="t('Authentication')" :readonly="readonly">
     <template v-if="['http', 'tcpmux'].includes(form.type)">
       <div class="field-row three-col">
-        <ConfigField label="HTTP User" type="text" v-model="form.httpUser" :readonly="readonly" />
-        <ConfigField label="HTTP Password" type="password" v-model="form.httpPassword" :readonly="readonly" />
-        <ConfigField label="Route By HTTP User" type="text" v-model="form.routeByHTTPUser" :readonly="readonly" />
+        <ConfigField :label="t('HTTP User')" type="text" v-model="form.httpUser" :readonly="readonly" />
+        <ConfigField :label="t('HTTP Password')" type="password" v-model="form.httpPassword" :readonly="readonly" />
+        <ConfigField :label="t('Route By HTTP User')" type="text" v-model="form.routeByHTTPUser" :readonly="readonly" />
       </div>
     </template>
     <template v-if="['stcp', 'sudp', 'xtcp'].includes(form.type)">
       <div class="field-row two-col">
-        <ConfigField label="Secret Key" type="password" v-model="form.secretKey" prop="secretKey" :readonly="readonly" />
-        <ConfigField label="Allow Users" type="tags" v-model="form.allowUsers" placeholder="username" :readonly="readonly" />
+        <ConfigField :label="t('Secret Key')" type="password" v-model="form.secretKey" prop="secretKey" :readonly="readonly" />
+        <ConfigField :label="t('Allow Users')" type="tags" v-model="form.allowUsers" :placeholder="t('username')" :readonly="readonly" />
       </div>
     </template>
   </ConfigSection>
@@ -18,6 +18,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { t } from '@shared/i18n'
 import type { ProxyFormData } from '../../types'
 import ConfigSection from '../ConfigSection.vue'
 import ConfigField from '../ConfigField.vue'

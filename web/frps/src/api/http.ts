@@ -1,5 +1,7 @@
 // http.ts - Base HTTP client
 
+import { t } from '@shared/i18n'
+
 class HTTPError extends Error {
   status: number
   statusText: string
@@ -71,7 +73,7 @@ async function requestV2<T>(
   }
 
   if (!envelope || typeof envelope.code !== 'number') {
-    throw new Error('Invalid API v2 response')
+    throw new Error(t('Invalid API v2 response'))
   }
 
   if (envelope.code >= 400) {

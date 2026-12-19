@@ -16,7 +16,7 @@
         <div v-for="(item, index) in chartData" :key="index" class="day-column">
           <div class="bars-group">
             <el-tooltip
-              :content="`In: ${formatFileSize(item.in)}`"
+              :content="t('In: {value}', { value: formatFileSize(item.in) })"
               placement="top"
             >
               <div
@@ -25,7 +25,7 @@
               ></div>
             </el-tooltip>
             <el-tooltip
-              :content="`Out: ${formatFileSize(item.out)}`"
+              :content="t('Out: {value}', { value: formatFileSize(item.out) })"
               placement="top"
             >
               <div
@@ -41,11 +41,15 @@
 
     <!-- Legend -->
     <div v-if="!loading && chartData.length > 0" class="legend">
-      <div class="legend-item"><span class="dot in"></span> Traffic In</div>
-      <div class="legend-item"><span class="dot out"></span> Traffic Out</div>
+      <div class="legend-item">
+        <span class="dot in"></span> {{ t('Traffic In') }}
+      </div>
+      <div class="legend-item">
+        <span class="dot out"></span> {{ t('Traffic Out') }}
+      </div>
     </div>
 
-    <el-empty v-else-if="!loading" description="No traffic data" />
+    <el-empty v-else-if="!loading" :description="t('No traffic data')" />
   </div>
 </template>
 
@@ -54,6 +58,7 @@ import { ref, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { formatFileSize } from '../utils/format'
 import { getProxyTraffic } from '../api/proxy'
+import { t } from '@shared/i18n'
 import type { TrafficResponse } from '../types/proxy'
 
 const props = defineProps<{
@@ -102,7 +107,9 @@ const fetchData = () => {
     .catch((err) => {
       ElMessage({
         showClose: true,
-        message: 'Get traffic info failed! ' + err,
+        message: t('Get traffic info failed! {error}', {
+          error: err instanceof Error ? err.message : String(err),
+        }),
         type: 'warning',
       })
     })

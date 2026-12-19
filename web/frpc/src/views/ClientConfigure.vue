@@ -2,7 +2,7 @@
   <div class="configure-page">
     <div class="page-header">
       <div class="title-section">
-        <h1 class="page-title">Config</h1>
+        <h1 class="page-title">{{ t('Config') }}</h1>
       </div>
     </div>
 
@@ -14,11 +14,11 @@
           class="docs-link"
         >
           <el-icon><Link /></el-icon>
-          Documentation
+          {{ t('Documentation') }}
         </a>
       </div>
       <div class="header-actions">
-        <ActionButton @click="handleUpload">Update & Reload</ActionButton>
+        <ActionButton @click="handleUpload">{{ t('Update & Reload') }}</ActionButton>
       </div>
     </div>
 
@@ -27,19 +27,16 @@
         type="textarea"
         :autosize="false"
         v-model="configContent"
-        placeholder="# frpc configuration file content...
-
-serverAddr = &quot;127.0.0.1&quot;
-serverPort = 7000"
+        :placeholder="configPlaceholder"
         class="code-editor"
       ></el-input>
     </div>
 
     <ConfirmDialog
       v-model="confirmVisible"
-      title="Confirm Update"
-      message="This operation will update your frpc configuration and reload it. Do you want to continue?"
-      confirm-text="Update"
+      :title="t('Confirm Update')"
+      :message="t('This operation will update your frpc configuration and reload it. Do you want to continue?')"
+      :confirm-text="t('Update')"
       :loading="uploading"
       :is-mobile="isMobile"
       @confirm="doUpload"
@@ -48,9 +45,10 @@ serverPort = 7000"
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Link } from '@element-plus/icons-vue'
+import { t } from '@shared/i18n'
 import { useClientStore } from '../stores/client'
 import ActionButton from '@shared/components/ActionButton.vue'
 import ConfirmDialog from '@shared/components/ConfirmDialog.vue'
@@ -59,6 +57,9 @@ import { useResponsive } from '../composables/useResponsive'
 const { isMobile } = useResponsive()
 const clientStore = useClientStore()
 const configContent = ref('')
+const configPlaceholder = computed(() =>
+  t('# frpc configuration file content...\n\nserverAddr = "127.0.0.1"\nserverPort = 7000'),
+)
 
 const fetchData = async () => {
   try {
@@ -67,7 +68,7 @@ const fetchData = async () => {
   } catch (err: any) {
     ElMessage({
       showClose: true,
-      message: 'Get configuration failed: ' + err.message,
+      message: t('Get configuration failed: {error}', { error: err.message }),
       type: 'warning',
     })
   }
@@ -82,7 +83,7 @@ const handleUpload = () => {
 
 const doUpload = async () => {
   if (!configContent.value.trim()) {
-    ElMessage.warning('Configuration content cannot be empty!')
+    ElMessage.warning(t('Configuration content cannot be empty!'))
     return
   }
 
@@ -90,10 +91,10 @@ const doUpload = async () => {
   try {
     await clientStore.saveConfig(configContent.value)
     await clientStore.reload()
-    ElMessage.success('Configuration updated and reloaded successfully')
+    ElMessage.success(t('Configuration updated and reloaded successfully'))
     confirmVisible.value = false
   } catch (err: any) {
-    ElMessage.error('Update failed: ' + err.message)
+    ElMessage.error(t('Update failed: {error}', { error: err.message }))
   } finally {
     uploading.value = false
   }

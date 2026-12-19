@@ -4,21 +4,21 @@
     <div class="page-top">
       <!-- Header -->
       <div class="page-header">
-        <h2 class="page-title">Proxies</h2>
+        <h2 class="page-title">{{ t('Proxies') }}</h2>
       </div>
 
       <!-- Tabs -->
       <div class="tab-bar">
         <div class="tab-buttons">
-          <button class="tab-btn" :class="{ active: activeTab === 'status' }" @click="switchTab('status')">Status</button>
-          <button class="tab-btn" :class="{ active: activeTab === 'store' }" @click="switchTab('store')">Store</button>
+          <button class="tab-btn" :class="{ active: activeTab === 'status' }" @click="switchTab('status')">{{ t('Status') }}</button>
+          <button class="tab-btn" :class="{ active: activeTab === 'store' }" @click="switchTab('store')">{{ t('Store') }}</button>
         </div>
         <div class="tab-actions">
           <ActionButton variant="outline" size="small" @click="refreshData">
             <el-icon><Refresh /></el-icon>
           </ActionButton>
           <ActionButton v-if="activeTab === 'store' && proxyStore.storeEnabled" size="small" @click="handleCreate">
-            + New Proxy
+            {{ t('+ New Proxy') }}
           </ActionButton>
         </div>
       </div>
@@ -27,21 +27,21 @@
       <template v-if="activeTab === 'status'">
         <StatusPills v-if="!isMobile" :items="proxyStore.proxies" v-model="statusFilter" />
         <div class="filter-bar">
-          <el-input v-model="searchText" placeholder="Search..." clearable class="search-input">
+          <el-input v-model="searchText" :placeholder="t('Search...')" clearable class="search-input">
             <template #prefix><el-icon><Search /></el-icon></template>
           </el-input>
-          <FilterDropdown v-model="sourceFilter" label="Source" :options="sourceOptions" :min-width="140" :is-mobile="isMobile" />
-          <FilterDropdown v-model="typeFilter" label="Type" :options="typeOptions" :min-width="140" :is-mobile="isMobile" />
+          <FilterDropdown v-model="sourceFilter" :label="t('Source')" :options="sourceOptions" :min-width="140" :is-mobile="isMobile" />
+          <FilterDropdown v-model="typeFilter" :label="t('Type')" :options="typeOptions" :min-width="140" :is-mobile="isMobile" />
         </div>
       </template>
 
       <!-- Store Tab Filters -->
       <template v-if="activeTab === 'store' && proxyStore.storeEnabled">
         <div class="filter-bar">
-          <el-input v-model="storeSearch" placeholder="Search..." clearable class="search-input">
+          <el-input v-model="storeSearch" :placeholder="t('Search...')" clearable class="search-input">
             <template #prefix><el-icon><Search /></el-icon></template>
           </el-input>
-          <FilterDropdown v-model="storeTypeFilter" label="Type" :options="storeTypeOptions" :min-width="140" :is-mobile="isMobile" />
+          <FilterDropdown v-model="storeTypeFilter" :label="t('Type')" :options="storeTypeOptions" :min-width="140" :is-mobile="isMobile" />
         </div>
       </template>
     </div>
@@ -60,15 +60,15 @@
           />
         </div>
         <div v-else-if="!proxyStore.loading" class="empty-state">
-          <p class="empty-text">No proxies found</p>
-          <p class="empty-hint">Proxies will appear here once configured and connected.</p>
+          <p class="empty-text">{{ t('No proxies found') }}</p>
+          <p class="empty-hint">{{ t('Proxies will appear here once configured and connected.') }}</p>
         </div>
       </div>
 
       <!-- Store Tab List -->
       <div v-if="activeTab === 'store'" v-loading="proxyStore.storeLoading">
         <div v-if="!proxyStore.storeEnabled" class="store-disabled">
-          <p>Store is not enabled. Add the following to your frpc configuration:</p>
+          <p>{{ t('Store is not enabled. Add the following to your frpc configuration:') }}</p>
           <pre class="config-hint">[store]
 path = "./frpc_store.json"</pre>
         </div>
@@ -86,8 +86,8 @@ path = "./frpc_store.json"</pre>
             />
           </div>
           <div v-else class="empty-state">
-            <p class="empty-text">No store proxies</p>
-            <p class="empty-hint">Click "New Proxy" to create one.</p>
+            <p class="empty-text">{{ t('No store proxies') }}</p>
+            <p class="empty-hint">{{ t('Click "New Proxy" to create one.') }}</p>
           </div>
         </template>
       </div>
@@ -95,9 +95,9 @@ path = "./frpc_store.json"</pre>
 
     <ConfirmDialog
       v-model="deleteDialog.visible"
-      title="Delete Proxy"
+      :title="t('Delete Proxy')"
       :message="deleteDialog.message"
-      confirm-text="Delete"
+      :confirm-text="t('Delete')"
       danger
       :loading="deleteDialog.loading"
       :is-mobile="isMobile"
@@ -111,6 +111,7 @@ import { ref, computed, reactive, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Search, Refresh } from '@element-plus/icons-vue'
+import { t } from '@shared/i18n'
 import ActionButton from '@shared/components/ActionButton.vue'
 import StatusPills from '../components/StatusPills.vue'
 import FilterDropdown from '@shared/components/FilterDropdown.vue'
@@ -147,7 +148,6 @@ const storeTypeFilter = ref('')
 // Delete dialog
 const deleteDialog = reactive({
   visible: false,
-  title: 'Delete Proxy',
   message: '',
   loading: false,
   name: '',
@@ -168,7 +168,7 @@ const sourceOptions = computed(() => {
   })
   return Array.from(sources)
     .sort()
-    .map((s) => ({ label: s, value: s }))
+    .map((s) => ({ label: s === 'store' ? t('Store') : t('Config'), value: s }))
 })
 
 const PROXY_TYPE_ORDER = ['tcp', 'udp', 'http', 'https', 'tcpmux', 'stcp', 'sudp', 'xtcp']
@@ -185,14 +185,14 @@ const typeOptions = computed(() => {
   const types = new Set<string>()
   proxyStore.proxies.forEach((p) => types.add(p.type))
   return sortByTypeOrder(Array.from(types))
-    .map((t) => ({ label: t.toUpperCase(), value: t }))
+    .map((type) => ({ label: type.toUpperCase(), value: type }))
 })
 
 const storeTypeOptions = computed(() => {
   const types = new Set<string>()
   proxyStore.storeProxies.forEach((p) => types.add(p.type))
   return sortByTypeOrder(Array.from(types))
-    .map((t) => ({ label: t.toUpperCase(), value: t }))
+    .map((type) => ({ label: type.toUpperCase(), value: type }))
 })
 
 // Filtered computeds — Status tab uses proxyStore.proxies (runtime only)
@@ -243,7 +243,7 @@ const filteredStoreProxies = computed(() => {
 // Data fetching
 const refreshData = () => {
   proxyStore.fetchStatus().catch((err: any) => {
-    ElMessage.error('Failed to get status: ' + err.message)
+    ElMessage.error(t('Failed to get status: {error}', { error: err.message }))
   })
   proxyStore.fetchStoreProxies()
 }
@@ -264,15 +264,22 @@ const handleEdit = (proxy: ProxyStatus) => {
 const handleToggleProxy = async (proxy: ProxyStatus, enabled: boolean) => {
   try {
     await proxyStore.toggleProxy(proxy.name, enabled)
-    ElMessage.success(enabled ? 'Proxy enabled' : 'Proxy disabled')
+    ElMessage.success(enabled ? t('Proxy enabled') : t('Proxy disabled'))
   } catch (err: any) {
-    ElMessage.error('Operation failed: ' + (err.message || 'Unknown error'))
+    ElMessage.error(
+      t('Operation failed: {error}', {
+        error: err.message || t('Unknown error'),
+      }),
+    )
   }
 }
 
 const handleDeleteProxy = (name: string) => {
   deleteDialog.name = name
-  deleteDialog.message = `Are you sure you want to delete "${name}"? This action cannot be undone.`
+  deleteDialog.message = t(
+    'Are you sure you want to delete "{name}"? This action cannot be undone.',
+    { name },
+  )
   deleteDialog.visible = true
 }
 
@@ -280,11 +287,15 @@ const doDelete = async () => {
   deleteDialog.loading = true
   try {
     await proxyStore.deleteProxy(deleteDialog.name)
-    ElMessage.success('Proxy deleted')
+    ElMessage.success(t('Proxy deleted'))
     deleteDialog.visible = false
     proxyStore.fetchStatus()
   } catch (err: any) {
-    ElMessage.error('Delete failed: ' + (err.message || 'Unknown error'))
+    ElMessage.error(
+      t('Delete failed: {error}', {
+        error: err.message || t('Unknown error'),
+      }),
+    )
   } finally {
     deleteDialog.loading = false
   }

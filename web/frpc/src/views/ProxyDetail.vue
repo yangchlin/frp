@@ -3,7 +3,7 @@
     <!-- Fixed Header -->
     <div class="detail-top">
       <nav class="breadcrumb">
-        <router-link :to="isStore ? '/proxies?tab=store' : '/proxies'" class="breadcrumb-link">Proxies</router-link>
+        <router-link :to="isStore ? '/proxies?tab=store' : '/proxies'" class="breadcrumb-link">{{ t('Proxies') }}</router-link>
         <span class="breadcrumb-sep">&rsaquo;</span>
         <span class="breadcrumb-current">{{ proxyName }}</span>
       </nav>
@@ -15,17 +15,17 @@
               <h2 class="detail-title">{{ proxy.name }}</h2>
               <span class="status-pill" :class="statusClass">
                 <span class="status-dot"></span>
-                {{ proxy.status }}
+                {{ statusLabel }}
               </span>
             </div>
             <p class="header-subtitle">
-              Source: {{ displaySource }} &middot; Type:
+              {{ t('Source') }}: {{ displaySource }} &middot; {{ t('Type') }}:
               {{ proxy.type.toUpperCase() }}
             </p>
           </div>
           <div v-if="isStore" class="header-actions">
             <ActionButton variant="outline" size="small" @click="handleEdit">
-              Edit
+              {{ t('Edit') }}
             </ActionButton>
           </div>
         </div>
@@ -34,10 +34,10 @@
 
     <!-- Scrollable Content -->
     <div v-if="notFound" class="not-found">
-      <p class="empty-text">Proxy not found</p>
-      <p class="empty-hint">The proxy "{{ proxyName }}" does not exist.</p>
+      <p class="empty-text">{{ t('Proxy not found') }}</p>
+      <p class="empty-hint">{{ t('The proxy "{name}" does not exist.', { name: proxyName }) }}</p>
       <ActionButton variant="outline" @click="router.push('/proxies')">
-        Back to Proxies
+        {{ t('Back to Proxies') }}
       </ActionButton>
     </div>
 
@@ -46,7 +46,7 @@
       <div v-if="proxy.err" class="error-banner">
         <el-icon class="error-icon"><Warning /></el-icon>
         <div>
-          <div class="error-title">Connection Error</div>
+          <div class="error-title">{{ t('Connection Error') }}</div>
           <div class="error-message">{{ proxy.err }}</div>
         </div>
       </div>
@@ -69,6 +69,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Warning } from '@element-plus/icons-vue'
+import { t } from '@shared/i18n'
 import ActionButton from '@shared/components/ActionButton.vue'
 import ProxyFormLayout from '../components/proxy-form/ProxyFormLayout.vue'
 import { getProxyConfig, getStoreProxy } from '../api/frpc'
@@ -131,15 +132,24 @@ onMounted(async () => {
       notFound.value = true
     }
   } catch (err: any) {
-    ElMessage.error('Failed to load proxy: ' + err.message)
+    ElMessage.error(t('Failed to load proxy: {error}', { error: err.message }))
   } finally {
     loading.value = false
   }
 })
 
 const displaySource = computed(() =>
-  isStore.value ? 'store' : 'config',
+  isStore.value ? t('Store') : t('Config'),
 )
+
+const statusLabel = computed(() => {
+  const s = proxy.value?.status
+  if (s === 'running') return t('Running')
+  if (s === 'error') return t('Error')
+  if (s === 'disabled') return t('Disabled')
+  if (s === 'waiting') return t('Waiting')
+  return s || ''
+})
 
 const statusClass = computed(() => {
   const s = proxy.value?.status

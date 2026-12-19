@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { t } from '@shared/i18n'
 import ClientConfigure from '../views/ClientConfigure.vue'
 import ProxyDetail from '../views/ProxyDetail.vue'
 import ProxyEdit from '../views/ProxyEdit.vue'
@@ -80,7 +81,7 @@ router.beforeEach(async (to) => {
   }
 
   ElMessage.warning(
-    'Store is disabled. Enable Store in frpc config to create or edit store entries.',
+    t('Store is disabled. Enable Store in frpc config to create or edit store entries.'),
   )
   return { name: 'ProxyList' }
 })

@@ -1,107 +1,120 @@
 <template>
-  <div id="app">
-    <header class="header">
-      <div class="header-content">
-        <div class="brand-section">
-          <button
-            v-if="isMobile"
-            class="hamburger-btn"
-            @click="toggleSidebar"
-            aria-label="Toggle menu"
-          >
-            <span class="hamburger-icon">&#9776;</span>
-          </button>
-          <div class="logo-wrapper">
-            <LogoIcon class="logo-icon" />
+  <el-config-provider :locale="elementLocale">
+    <div id="app">
+      <header class="header">
+        <div class="header-content">
+          <div class="brand-section">
+            <button
+              v-if="isMobile"
+              class="hamburger-btn"
+              @click="toggleSidebar"
+              :aria-label="t('Toggle menu')"
+            >
+              <span class="hamburger-icon">&#9776;</span>
+            </button>
+            <div class="logo-wrapper">
+              <LogoIcon class="logo-icon" />
+            </div>
+            <span class="divider">/</span>
+            <span class="brand-name">frp</span>
+            <span class="badge server-badge">{{ t('Server') }}</span>
           </div>
-          <span class="divider">/</span>
-          <span class="brand-name">frp</span>
-          <span class="badge server-badge">Server</span>
-        </div>
 
-        <div class="header-controls">
-          <a
-            class="github-link"
-            href="https://github.com/fatedier/frp"
-            target="_blank"
-            aria-label="GitHub"
-          >
-            <GitHubIcon class="github-icon" />
-          </a>
-          <el-switch
-            v-model="isDark"
-            inline-prompt
-            :active-icon="Moon"
-            :inactive-icon="Sunny"
-            class="theme-switch"
-          />
+          <div class="header-controls">
+            <LocaleSwitch />
+            <a
+              class="github-link"
+              href="https://github.com/fatedier/frp"
+              target="_blank"
+              aria-label="GitHub"
+            >
+              <GitHubIcon class="github-icon" />
+            </a>
+            <el-switch
+              v-model="isDark"
+              inline-prompt
+              :active-icon="Moon"
+              :inactive-icon="Sunny"
+              class="theme-switch"
+            />
+          </div>
         </div>
+      </header>
+
+      <div class="layout">
+        <!-- Mobile overlay -->
+        <div
+          v-if="isMobile && sidebarOpen"
+          class="sidebar-overlay"
+          @click="closeSidebar"
+        />
+
+        <aside
+          class="sidebar"
+          :class="{ 'mobile-open': isMobile && sidebarOpen }"
+        >
+          <nav class="sidebar-nav">
+            <router-link
+              to="/"
+              class="sidebar-link"
+              :class="{ active: route.path === '/' }"
+              @click="closeSidebar"
+            >
+              {{ t('Overview') }}
+            </router-link>
+            <router-link
+              to="/clients"
+              class="sidebar-link"
+              :class="{ active: route.path.startsWith('/clients') }"
+              @click="closeSidebar"
+            >
+              {{ t('Clients') }}
+            </router-link>
+            <router-link
+              to="/proxies"
+              class="sidebar-link"
+              :class="{
+                active:
+                  route.path.startsWith('/proxies') ||
+                  route.path.startsWith('/proxy'),
+              }"
+              @click="closeSidebar"
+            >
+              {{ t('Proxies') }}
+            </router-link>
+          </nav>
+        </aside>
+
+        <main id="content">
+          <router-view></router-view>
+        </main>
       </div>
-    </header>
-
-    <div class="layout">
-      <!-- Mobile overlay -->
-      <div
-        v-if="isMobile && sidebarOpen"
-        class="sidebar-overlay"
-        @click="closeSidebar"
-      />
-
-      <aside
-        class="sidebar"
-        :class="{ 'mobile-open': isMobile && sidebarOpen }"
-      >
-        <nav class="sidebar-nav">
-          <router-link
-            to="/"
-            class="sidebar-link"
-            :class="{ active: route.path === '/' }"
-            @click="closeSidebar"
-          >
-            Overview
-          </router-link>
-          <router-link
-            to="/clients"
-            class="sidebar-link"
-            :class="{ active: route.path.startsWith('/clients') }"
-            @click="closeSidebar"
-          >
-            Clients
-          </router-link>
-          <router-link
-            to="/proxies"
-            class="sidebar-link"
-            :class="{
-              active:
-                route.path.startsWith('/proxies') ||
-                route.path.startsWith('/proxy'),
-            }"
-            @click="closeSidebar"
-          >
-            Proxies
-          </router-link>
-        </nav>
-      </aside>
-
-      <main id="content">
-        <router-view></router-view>
-      </main>
     </div>
-  </div>
+  </el-config-provider>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDark } from '@vueuse/core'
 import { Moon, Sunny } from '@element-plus/icons-vue'
+import { ElConfigProvider } from 'element-plus'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
+import en from 'element-plus/es/locale/lang/en'
 import GitHubIcon from './assets/icons/github.svg?component'
 import LogoIcon from './assets/icons/logo.svg?component'
+import LocaleSwitch from '@shared/components/LocaleSwitch.vue'
+import { locale, t } from '@shared/i18n'
 import { useResponsive } from './composables/useResponsive'
 
 const route = useRoute()
 const isDark = useDark()
 const { isMobile } = useResponsive()
+const elementLocale = computed(() => (locale.value === 'zh-CN' ? zhCn : en))
+
+watchEffect(() => {
+  document.title = t('frp server')
+})
 
 const sidebarOpen = ref(false)
 

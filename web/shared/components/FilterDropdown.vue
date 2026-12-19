@@ -14,7 +14,7 @@
         <el-icon class="filter-arrow"><ArrowDown /></el-icon>
       </button>
     </template>
-    <PopoverMenuItem value="">{{ allLabel }}</PopoverMenuItem>
+    <PopoverMenuItem value="">{{ allLabelText }}</PopoverMenuItem>
     <PopoverMenuItem
       v-for="opt in options"
       :key="opt.value"
@@ -30,6 +30,7 @@ import { computed } from 'vue'
 import { ArrowDown } from '@element-plus/icons-vue'
 import PopoverMenu from './PopoverMenu.vue'
 import PopoverMenuItem from './PopoverMenuItem.vue'
+import { t } from '@shared/i18n'
 
 interface Props {
   modelValue: string
@@ -42,7 +43,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  allLabel: 'All',
+  allLabel: '',
   width: 150,
 })
 
@@ -50,8 +51,10 @@ defineEmits<{
   'update:modelValue': [value: string]
 }>()
 
+const allLabelText = computed(() => props.allLabel || t('All'))
+
 const displayLabel = computed(() => {
-  if (!props.modelValue) return props.allLabel
+  if (!props.modelValue) return allLabelText.value
   const found = props.options.find((o) => o.value === props.modelValue)
   return found ? found.label : props.modelValue
 })

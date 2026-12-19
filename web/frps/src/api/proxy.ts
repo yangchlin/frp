@@ -1,4 +1,5 @@
 import { buildQueryString, http } from './http'
+import { t } from '@shared/i18n'
 import { formatUnixSeconds } from '../utils/format'
 import type { V2Page } from './http'
 import type {
@@ -68,7 +69,9 @@ const getActiveProxySpec = (
 }
 
 const assertNever = (value: never): never => {
-  throw new Error(`Unsupported proxy spec: ${JSON.stringify(value)}`)
+  throw new Error(
+    t('Unsupported proxy spec: {spec}', { spec: JSON.stringify(value) }),
+  )
 }
 
 export const toLegacyProxyStats = (proxy: ProxyV2Info): ProxyStatsInfo => {

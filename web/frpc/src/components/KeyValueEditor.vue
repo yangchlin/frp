@@ -11,13 +11,13 @@
       <div v-for="(entry, index) in modelValue" :key="index" class="kv-row">
         <el-input
           :model-value="entry.key"
-          :placeholder="keyPlaceholder"
+          :placeholder="keyPlaceholder || t('Key')"
           class="kv-input"
           @update:model-value="updateEntry(index, 'key', $event)"
         />
         <el-input
           :model-value="entry.value"
-          :placeholder="valuePlaceholder"
+          :placeholder="valuePlaceholder || t('Value')"
           class="kv-input"
           @update:model-value="updateEntry(index, 'value', $event)"
         />
@@ -43,13 +43,15 @@
             fill="currentColor"
           />
         </svg>
-        Add
+        {{ t('Add') }}
       </button>
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
+import { t } from '@shared/i18n'
+
 interface KVEntry {
   key: string
   value: string
@@ -63,8 +65,8 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  keyPlaceholder: 'Key',
-  valuePlaceholder: 'Value',
+  keyPlaceholder: '',
+  valuePlaceholder: '',
   readonly: false,
 })
 

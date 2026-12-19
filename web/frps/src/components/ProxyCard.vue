@@ -11,15 +11,15 @@
 
         <div class="card-meta">
           <span v-if="proxy.port" class="meta-item">
-            <span class="meta-label">Port:</span>
+            <span class="meta-label">{{ t('Port:') }}</span>
             <span class="meta-value">{{ proxy.port }}</span>
           </span>
           <span class="meta-item">
-            <span class="meta-label">Connections:</span>
+            <span class="meta-label">{{ t('Connections:') }}</span>
             <span class="meta-value">{{ proxy.conns }}</span>
           </span>
           <span class="meta-item" v-if="proxy.clientID">
-            <span class="meta-label">Client:</span>
+            <span class="meta-label">{{ t('Client:') }}</span>
             <span class="meta-value">{{
               proxy.user ? `${proxy.user}.${proxy.clientID}` : proxy.clientID
             }}</span>
@@ -44,7 +44,7 @@
         </div>
 
         <div class="status-badge" :class="proxy.status">
-          {{ proxy.status }}
+          {{ statusLabel }}
         </div>
       </div>
     </div>
@@ -56,6 +56,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { Top, Bottom } from '@element-plus/icons-vue'
 import { formatFileSize } from '../utils/format'
+import { t } from '@shared/i18n'
 import type { BaseProxy } from '../utils/proxy'
 
 interface Props {
@@ -73,6 +74,13 @@ const proxyLink = computed(() => {
     return `${base}?from=client&client=${route.params.key}`
   }
   return base
+})
+
+const statusLabel = computed(() => {
+  const status = props.proxy.status
+  if (status === 'online') return t('Online')
+  if (status === 'offline') return t('Offline')
+  return status
 })
 </script>
 

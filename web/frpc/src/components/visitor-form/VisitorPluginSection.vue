@@ -1,22 +1,22 @@
 <template>
-  <ConfigSection title="Plugin" :readonly="readonly">
+  <ConfigSection :title="t('Plugin')" :readonly="readonly">
     <div class="field-row two-col">
       <ConfigField
-        label="Plugin Type"
+        :label="t('Plugin Type')"
         type="select"
         v-model="form.pluginType"
         :options="pluginOptions"
-        placeholder="None"
+        :placeholder="t('None')"
         :readonly="readonly"
       />
       <ConfigField
         v-if="form.pluginType === 'virtual_net'"
-        label="Destination IP"
+        :label="t('Destination IP')"
         type="text"
         v-model="form.pluginDestinationIP"
         prop="pluginDestinationIP"
         placeholder="10.10.10.10"
-        tip="Destination address in the frp virtual network."
+        :tip="t('Destination address in the frp virtual network.')"
         :readonly="readonly"
       />
     </div>
@@ -25,14 +25,15 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { t } from '@shared/i18n'
 import type { VisitorFormData } from '../../types'
 import ConfigField from '../ConfigField.vue'
 import ConfigSection from '../ConfigSection.vue'
 
-const pluginOptions = [
-  { label: 'None', value: '' },
+const pluginOptions = computed(() => [
+  { label: t('None'), value: '' },
   { label: 'virtual_net', value: 'virtual_net' },
-]
+])
 
 const props = withDefaults(defineProps<{
   modelValue: VisitorFormData

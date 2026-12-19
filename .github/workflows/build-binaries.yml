@@ -1,0 +1,85 @@
+name: Build binaries
+
+on:
+  workflow_dispatch:
+    inputs:
+      goos:
+        description: 'GOOS (linux, windows, darwin, freebsd, ...)'
+        required: true
+        default: 'linux'
+      goarch:
+        description: 'GOARCH (amd64, arm64, arm, mips, mipsle, ...)'
+        required: true
+        default: 'amd64'
+      goarm:
+        description: 'GOARM for arm (e.g. 7). Leave empty unless GOARCH=arm.'
+        required: false
+        default: ''
+      gomips:
+        description: 'GOMIPS for mips/mipsle (softfloat or hardfloat). Leave empty unless GOARCH is mips/mipsle.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.26'
+          cache: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+
+      - name: Build web dashboards
+        run: |
+          cd web
+          npm ci
+          npm run build --workspace frps
+          npm run build --workspace frpc
+
+      - name: Build frps and frpc
+        env:
+          GOOS: ${{ inputs.goos }}
+          GOARCH: ${{ inputs.goarch }}
+          CGO_ENABLED: '0'
+        run: |
+          set -euo pipefail
+          if [ -n "${{ inputs.goarm }}" ]; then
+            export GOARM="${{ inputs.goarm }}"
+          fi
+          if [ -n "${{ inputs.gomips }}" ]; then
+            export GOMIPS="${{ inputs.gomips }}"
+          fi
+          target="${GOOS}_${GOARCH}"
+          if [ -n "${{ inputs.goarm }}" ]; then
+            target="${target}_armv${{ inputs.goarm }}"
+          fi
+          if [ -n "${{ inputs.gomips }}" ]; then
+            target="${target}_${{ inputs.gomips }}"
+          fi
+          exe=""
+          if [ "$GOOS" = "windows" ]; then
+            exe=".exe"
+          fi
+          mkdir -p dist
+          go build -trimpath -ldflags "-s -w" -tags frps -o "dist/frps_${target}${exe}" ./cmd/frps
+          go build -trimpath -ldflags "-s -w" -tags frpc -o "dist/frpc_${target}${exe}" ./cmd/frpc
+          ls -l dist
+
+      - name: Upload binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: frp-${{ inputs.goos }}-${{ inputs.goarch }}
+          path: dist/*
+          if-no-files-found: error

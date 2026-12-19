@@ -39,7 +39,7 @@
 
     <div class="card-action">
       <div class="status-badge" :class="client.online ? 'online' : 'offline'">
-        {{ client.online ? 'Online' : 'Offline' }}
+        {{ client.online ? t('Online') : t('Offline') }}
       </div>
       <el-icon class="arrow-icon"><ArrowRight /></el-icon>
     </div>
@@ -49,6 +49,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { DataLine, ArrowRight } from '@element-plus/icons-vue'
+import { t } from '@shared/i18n'
 import type { Client } from '../utils/client'
 
 interface Props {

@@ -2,37 +2,37 @@
   <div class="visitors-page">
     <!-- Header -->
     <div class="page-header">
-      <h2 class="page-title">Visitors</h2>
+      <h2 class="page-title">{{ t('Visitors') }}</h2>
     </div>
 
     <!-- Tab bar -->
     <div class="tab-bar">
       <div class="tab-buttons">
-        <button class="tab-btn active">Store</button>
+        <button class="tab-btn active">{{ t('Store') }}</button>
       </div>
       <div class="tab-actions">
         <ActionButton variant="outline" size="small" @click="fetchData">
           <el-icon><Refresh /></el-icon>
         </ActionButton>
         <ActionButton v-if="visitorStore.storeEnabled" size="small" @click="handleCreate">
-          + New Visitor
+          {{ t('+ New Visitor') }}
         </ActionButton>
       </div>
     </div>
 
     <div v-loading="visitorStore.loading">
       <div v-if="!visitorStore.storeEnabled" class="store-disabled">
-        <p>Store is not enabled. Add the following to your frpc configuration:</p>
+        <p>{{ t('Store is not enabled. Add the following to your frpc configuration:') }}</p>
         <pre class="config-hint">[store]
 path = "./frpc_store.json"</pre>
       </div>
 
       <template v-else>
         <div class="filter-bar">
-          <el-input v-model="searchText" placeholder="Search..." clearable class="search-input">
+          <el-input v-model="searchText" :placeholder="t('Search...')" clearable class="search-input">
             <template #prefix><el-icon><Search /></el-icon></template>
           </el-input>
-          <FilterDropdown v-model="typeFilter" label="Type" :options="typeOptions" :min-width="140" :is-mobile="isMobile" />
+          <FilterDropdown v-model="typeFilter" :label="t('Type')" :options="typeOptions" :min-width="140" :is-mobile="isMobile" />
         </div>
 
         <div v-if="filteredVisitors.length > 0" class="visitor-list">
@@ -54,11 +54,11 @@ path = "./frpc_store.json"</pre>
                   </template>
                   <PopoverMenuItem @click="handleEdit(v)">
                     <el-icon><Edit /></el-icon>
-                    Edit
+                    {{ t('Edit') }}
                   </PopoverMenuItem>
                   <PopoverMenuItem danger @click="handleDelete(v.name)">
                     <el-icon><Delete /></el-icon>
-                    Delete
+                    {{ t('Delete') }}
                   </PopoverMenuItem>
                 </PopoverMenu>
               </div>
@@ -66,14 +66,14 @@ path = "./frpc_store.json"</pre>
           </div>
         </div>
         <div v-else class="empty-state">
-          <p class="empty-text">No visitors found</p>
-          <p class="empty-hint">Click "New Visitor" to create one.</p>
+          <p class="empty-text">{{ t('No visitors found') }}</p>
+          <p class="empty-hint">{{ t('Click "New Visitor" to create one.') }}</p>
         </div>
       </template>
     </div>
 
-    <ConfirmDialog v-model="deleteDialog.visible" title="Delete Visitor"
-      :message="deleteDialog.message" confirm-text="Delete" danger
+    <ConfirmDialog v-model="deleteDialog.visible" :title="t('Delete Visitor')"
+      :message="deleteDialog.message" :confirm-text="t('Delete')" danger
       :loading="deleteDialog.loading" :is-mobile="isMobile" @confirm="doDelete" />
   </div>
 </template>
@@ -83,6 +83,7 @@ import { ref, computed, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Search, Refresh, MoreFilled, Edit, Delete } from '@element-plus/icons-vue'
+import { t } from '@shared/i18n'
 import ActionButton from '@shared/components/ActionButton.vue'
 import FilterDropdown from '@shared/components/FilterDropdown.vue'
 import PopoverMenu from '@shared/components/PopoverMenu.vue'
@@ -152,7 +153,10 @@ const goToDetail = (name: string) => {
 
 const handleDelete = (name: string) => {
   deleteDialog.name = name
-  deleteDialog.message = `Are you sure you want to delete visitor "${name}"? This action cannot be undone.`
+  deleteDialog.message = t(
+    'Are you sure you want to delete visitor "{name}"? This action cannot be undone.',
+    { name },
+  )
   deleteDialog.visible = true
 }
 
@@ -160,11 +164,15 @@ const doDelete = async () => {
   deleteDialog.loading = true
   try {
     await visitorStore.deleteVisitor(deleteDialog.name)
-    ElMessage.success('Visitor deleted')
+    ElMessage.success(t('Visitor deleted'))
     deleteDialog.visible = false
     fetchData()
   } catch (err: any) {
-    ElMessage.error('Delete failed: ' + (err.message || 'Unknown error'))
+    ElMessage.error(
+      t('Delete failed: {error}', {
+        error: err.message || t('Unknown error'),
+      }),
+    )
   } finally {
     deleteDialog.loading = false
   }

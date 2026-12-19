@@ -1,7 +1,7 @@
 <template>
   <!-- Name / Type / Enabled -->
   <div v-if="!readonly" class="field-row three-col">
-    <el-form-item label="Name" prop="name" class="field-grow">
+    <el-form-item :label="t('Name')" prop="name" class="field-grow">
       <el-input
         v-model="form.name"
         :disabled="editing || readonly"
@@ -9,26 +9,27 @@
       />
     </el-form-item>
     <ConfigField
-      label="Type"
+      :label="t('Type')"
       type="select"
       v-model="form.type"
       :disabled="editing"
-      :options="PROXY_TYPES.map((t) => ({ label: t.toUpperCase(), value: t }))"
+      :options="PROXY_TYPES.map((type) => ({ label: type.toUpperCase(), value: type }))"
       prop="type"
     />
-    <el-form-item label="Enabled" class="switch-field">
+    <el-form-item :label="t('Enabled')" class="switch-field">
       <el-switch v-model="form.enabled" size="small" />
     </el-form-item>
   </div>
   <div v-else class="field-row three-col">
-    <ConfigField label="Name" type="text" :model-value="form.name" readonly class="field-grow" />
-    <ConfigField label="Type" type="text" :model-value="form.type.toUpperCase()" readonly />
-    <ConfigField label="Enabled" type="switch" :model-value="form.enabled" readonly />
+    <ConfigField :label="t('Name')" type="text" :model-value="form.name" readonly class="field-grow" />
+    <ConfigField :label="t('Type')" type="text" :model-value="form.type.toUpperCase()" readonly />
+    <ConfigField :label="t('Enabled')" type="switch" :model-value="form.enabled" readonly />
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { t } from '@shared/i18n'
 import { PROXY_TYPES, type ProxyFormData } from '../../types'
 import ConfigField from '../ConfigField.vue'
 

@@ -1,4 +1,5 @@
 import { formatDistanceToNow } from './format'
+import { t } from '@shared/i18n'
 import type { ClientInfoData, ClientStatus } from '../types/client'
 
 export class Client {
@@ -47,7 +48,7 @@ export class Client {
 
   get wireProtocolLabel(): string {
     if (!this.wireProtocol) return ''
-    return `Protocol ${this.wireProtocol}`
+    return t('Protocol {protocol}', { protocol: this.wireProtocol })
   }
 
   get firstConnectedAgo(): string {

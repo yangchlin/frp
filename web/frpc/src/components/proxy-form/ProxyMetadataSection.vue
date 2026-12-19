@@ -1,12 +1,13 @@
 <template>
-  <ConfigSection title="Metadata" collapsible :readonly="readonly" :has-value="form.metadatas.length > 0 || form.annotations.length > 0">
-    <ConfigField label="Metadatas" type="kv" v-model="form.metadatas" :readonly="readonly" />
-    <ConfigField label="Annotations" type="kv" v-model="form.annotations" :readonly="readonly" />
+  <ConfigSection :title="t('Metadata')" collapsible :readonly="readonly" :has-value="form.metadatas.length > 0 || form.annotations.length > 0">
+    <ConfigField :label="t('Metadatas')" type="kv" v-model="form.metadatas" :readonly="readonly" />
+    <ConfigField :label="t('Annotations')" type="kv" v-model="form.annotations" :readonly="readonly" />
   </ConfigSection>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { t } from '@shared/i18n'
 import type { ProxyFormData } from '../../types'
 import ConfigSection from '../ConfigSection.vue'
 import ConfigField from '../ConfigField.vue'

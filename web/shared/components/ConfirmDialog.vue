@@ -11,14 +11,14 @@
     <template #footer>
       <div class="dialog-footer">
         <ActionButton variant="outline" @click="handleCancel">
-          {{ cancelText }}
+          {{ cancelLabel }}
         </ActionButton>
         <ActionButton
           :danger="danger"
           :loading="loading"
           @click="handleConfirm"
         >
-          {{ confirmText }}
+          {{ confirmLabel }}
         </ActionButton>
       </div>
     </template>
@@ -29,6 +29,7 @@
 import { computed } from 'vue'
 import BaseDialog from './BaseDialog.vue'
 import ActionButton from '@shared/components/ActionButton.vue'
+import { t } from '@shared/i18n'
 
 const props = withDefaults(
   defineProps<{
@@ -42,8 +43,8 @@ const props = withDefaults(
     isMobile?: boolean
   }>(),
   {
-    confirmText: 'Confirm',
-    cancelText: 'Cancel',
+    confirmText: '',
+    cancelText: '',
     danger: false,
     loading: false,
     isMobile: false,
@@ -60,6 +61,9 @@ const visible = computed({
   get: () => props.modelValue,
   set: (value) => emit('update:modelValue', value),
 })
+
+const confirmLabel = computed(() => props.confirmText || t('Confirm'))
+const cancelLabel = computed(() => props.cancelText || t('Cancel'))
 
 const handleConfirm = () => {
   emit('confirm')

@@ -1,22 +1,29 @@
+import { t } from '@shared/i18n'
+
 export function formatDistanceToNow(date: Date): string {
   const seconds = Math.floor((new Date().getTime() - date.getTime()) / 1000)
 
   let interval = seconds / 31536000
-  if (interval > 1) return Math.floor(interval) + ' years ago'
+  if (interval > 1)
+    return t('{count} years ago', { count: Math.floor(interval) })
 
   interval = seconds / 2592000
-  if (interval > 1) return Math.floor(interval) + ' months ago'
+  if (interval > 1)
+    return t('{count} months ago', { count: Math.floor(interval) })
 
   interval = seconds / 86400
-  if (interval > 1) return Math.floor(interval) + ' days ago'
+  if (interval > 1)
+    return t('{count} days ago', { count: Math.floor(interval) })
 
   interval = seconds / 3600
-  if (interval > 1) return Math.floor(interval) + ' hours ago'
+  if (interval > 1)
+    return t('{count} hours ago', { count: Math.floor(interval) })
 
   interval = seconds / 60
-  if (interval > 1) return Math.floor(interval) + ' minutes ago'
+  if (interval > 1)
+    return t('{count} minutes ago', { count: Math.floor(interval) })
 
-  return Math.floor(seconds) + ' seconds ago'
+  return t('{count} seconds ago', { count: Math.floor(seconds) })
 }
 
 export function formatUnixSeconds(seconds?: number): string {

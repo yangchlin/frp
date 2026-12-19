@@ -10,7 +10,7 @@
         <h3 class="section-title">{{ title }}</h3>
         <div class="section-header-right">
           <span v-if="readonly && !hasValue" class="not-configured-badge">
-            Not configured
+            {{ t('Not configured') }}
           </span>
           <el-icon v-if="canToggle" class="collapse-arrow" :class="{ expanded }">
             <ArrowDown />
@@ -39,6 +39,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { ArrowDown } from '@element-plus/icons-vue'
+import { t } from '@shared/i18n'
 
 const props = withDefaults(
   defineProps<{

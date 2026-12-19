@@ -14,6 +14,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { t } from '@shared/i18n'
 
 interface Props {
   items: Array<{ status: string }>
@@ -35,10 +36,10 @@ const pills = computed(() => {
     }
   }
   return [
-    { status: '', label: 'All', count: props.items.length },
-    { status: 'running', label: 'Running', count: counts.running },
-    { status: 'error', label: 'Error', count: counts.error },
-    { status: 'waiting', label: 'Waiting', count: counts.waiting },
+    { status: '', label: t('All'), count: props.items.length },
+    { status: 'running', label: t('Running'), count: counts.running },
+    { status: 'error', label: t('Error'), count: counts.error },
+    { status: 'waiting', label: t('Waiting'), count: counts.waiting },
   ]
 })
 </script>
